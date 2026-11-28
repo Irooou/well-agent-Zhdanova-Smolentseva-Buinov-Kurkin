@@ -11,7 +11,10 @@ from win32com.client import Dispatch
 
 
 class OpenServerError(Exception):
-    pass
+    def __init__(self, message: str, code: int | None = None):
+        super().__init__(message)
+        self.code = code
+
 
 
 class PVTpAdapter:
@@ -29,7 +32,11 @@ class PVTpAdapter:
                 desc = self.server.GetErrorDescription(result)
             except Exception:
                 desc = "(описание недоступно)"
-            raise OpenServerError(f"Команда '{command}' -> код {result}: {desc}")
+            raise OpenServerError(
+                f"Команда '{command}' -> код {result}: {desc}",
+                code=result,
+            )
+
 
     def get(self, tag: str):
         value = self.server.GetValue(tag)
