@@ -102,6 +102,9 @@ class AgentResult:
     change_plan: dict | None = None
     results: dict | None = None
     uses_test_adapter: bool = False
+    values: list[dict] = dc_field(default_factory=list)    # числовые результаты по схеме ответа
+    sources: list[dict] = dc_field(default_factory=list)   # откуда взяты числа
+
 
     def set_errors(self, errors: list[ErrorItem]) -> None:
         self.errors = errors

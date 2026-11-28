@@ -33,6 +33,24 @@ def load_rules(path: Path | str = DEFAULT_RULES) -> dict:
     with open(path, encoding="utf-8") as f:
         return json.load(f)
 
+# Колонки PVTP, которые попадают в values. Ключ — имя колонки без пробелов
+# по краям (у PVTP встречаются хвостовые пробелы, например "Oil Density (EOS) ").
+_PVTP_METRICS = {
+    "Temperature": "temperature",
+    "Pressure": "pressure",
+    "Saturation Pressure": "saturation_pressure",
+    "Gas Density (EOS)": "gas_density_eos",
+    "Oil Density (EOS)": "oil_density_eos",
+    "Oil Density (S.Katz)": "oil_density_katz",
+    "Liquid Dropout": "liquid_dropout",
+    "Oil Viscosity": "oil_viscosity",
+    "Gas Viscosity": "gas_viscosity",
+    "Gas FVF": "gas_fvf",
+    "Oil FVF": "oil_fvf",
+    "Gas Oil Ratio": "gas_oil_ratio",
+    "Relative Volume": "relative_volume",
+}
+
 
 def _hash(obj) -> str:
     return hashlib.sha256(json.dumps(obj, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
@@ -154,6 +172,59 @@ class PVTAgent:
             self._remember(request, res)
 
     # ================================================================== сценарии
+    @staticmethod
+    def _build_values(norm: dict, results: dict | None) -> list[dict]:
+        """Преобразует таблицу PVTP в строки values по схеме ответа:
+        case_id, metric, unit, calc. Пустые ячейки PVTP пропускаются."""
+        if not isinstance(results, dict):
+            return []
+        values: list[dict] = []
+
+        # PSAT: одиночное значение давления насыщения.
+        if results.get("experiment") == "PSAT":
+            psat = results.get("saturation_pressure_psia")
+            if psat is not None:
+                values.append({
+                    "case_id": f"psat-{results.get('temperature_degF')}F",
+                    "metric": "saturation_pressure",
+                    "unit": "psia",
+                    "calc": float(psat),
+                })
+            return values
+
+        # CCE: строки таблицы -> значения по выбранным метрикам.
+        columns = results.get("columns") or []
+        rows = results.get("rows") or []
+        exp = str(results.get("experiment", "exp")).lower()
+
+        for i, row in enumerate(rows, 1):
+            press = row.get("Pressure")
+            case_id = f"{exp}-{i:02d}"
+            if press is not None:
+                case_id += f"-{int(round(float(press)))}psia"
+
+            for col in columns:
+                name = col.get("name") or ""
+                stripped = name.strip()
+                if stripped not in _PVTP_METRICS:
+                    continue
+                raw = row.get(name, row.get(stripped))
+                if raw is None or raw == "":
+                    continue  # у PVTP пустая ячейка = фаза не существует при этих P,T
+                try:
+                    calc = float(raw)
+                except (TypeError, ValueError):
+                    continue
+                values.append({
+                    "case_id": case_id,
+                    "metric": _PVTP_METRICS[stripped],
+                    "unit": (col.get("unit") or "").strip(),
+                    "calc": calc,
+                })
+
+        return values
+
+
     def _run_experiment(self, request, norm, res, trace):
         self._call_tool(
             "run_experiment",
@@ -165,23 +236,36 @@ class PVTAgent:
             trace,
         )
 
-        if res.status == Status.SUCCESS:
-            if res.uses_test_adapter:
-                res.calc_status = CalcStatus.NOT_RUN
-                res.user_message = (
-                    f"Тестовый вызов эксперимента {norm['type']} "
-                    f"успешно выполнен (поток {norm['stream']}). "
-                    "Использован TEST_ADAPTER. "
-                    "Реальный расчёт PVTP не выполнялся. "
-                    "Инженерная оценка: NOT_ASSESSED."
-                )
-            else:
-                res.user_message = (
-                    f"Эксперимент {norm['type']} выполнен "
-                    f"(поток {norm['stream']}). "
-                    "Инженерная оценка точности не выполнялась: "
-                    "допуск не утверждён (NOT_ASSESSED)."
-                )
+        if res.status != Status.SUCCESS:
+            return
+
+        if res.uses_test_adapter:
+            res.calc_status = CalcStatus.NOT_RUN
+            res.user_message = (
+                f"Тестовый вызов эксперимента {norm['type']} "
+                f"успешно выполнен (поток {norm['stream']}). "
+                "Использован TEST_ADAPTER. "
+                "Реальный расчёт PVTP не выполнялся. "
+                "Инженерная оценка: NOT_ASSESSED."
+            )
+            return
+
+        # Реальный расчёт: превращаем таблицу PVTP в values по схеме.
+        res.values = self._build_values(norm, res.results)
+        res.sources = [{
+            "type": "software_run",
+            "software": "PVTP (OpenServer)",
+            "tool": "run_experiment",
+            "experiment": norm["type"],
+            "stream": norm["stream"],
+        }]
+        res.user_message = (
+            f"Эксперимент {norm['type']} выполнен (поток {norm['stream']}). "
+            f"Получено значений: {len(res.values)}. "
+            "Инженерная оценка точности не выполнялась: "
+            "допуск не утверждён (NOT_ASSESSED)."
+        )
+
 
     def _apply_changes(self, request, norm, res, trace):
         # ---- 9. запись в модель — только после подтверждения конкретного плана
