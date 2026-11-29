@@ -80,13 +80,21 @@ def parse_request(
         ).model_dump()
 
 
-        # Идентификатор назначает программа, а не LLM.
+               # Идентификатор назначает программа, а не LLM.
+        # Модель по умолчанию: разрешена только исходная,
+        # так что отсутствие названия в запросе не ошибка.
+        model_id = parsed.get("model_id")
+
+        if not isinstance(model_id, str) or not model_id.strip():
+            model_id = "исходная_модель"
+
         request = {
             "request_id": request_id,
             "task_type": parsed.get("task_type"),
-            "model_id": parsed.get("model_id"),
+            "model_id": model_id,
             "experiment": parsed.get("experiment"),
         }
+
 
         # На текущем этапе разрешены только эксперименты.
         if request["task_type"] != "run_experiment":
