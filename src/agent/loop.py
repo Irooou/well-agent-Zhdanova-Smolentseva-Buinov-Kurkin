@@ -22,7 +22,7 @@ import uuid
 from pathlib import Path
 
 from .adapter import LicenseBusyError, NoSolutionError, PVTPAdapter, SoftwareUnavailableError
-from .result import (CLARIFIABLE, AgentResult, CalcStatus, ErrorCode, ErrorItem, Status)
+from .result import (CLARIFIABLE, AgentResult, CalcStatus, CheckStatus, ErrorCode, ErrorItem, Status)
 from .validation import Validator
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -252,6 +252,10 @@ class PVTAgent:
 
         # Реальный расчёт: превращаем таблицу PVTP в values по схеме.
         res.values = self._build_values(norm, res.results)
+        for v in res.values:
+            v["calc_status"] = CalcStatus.SUCCESS.value
+            v["check_status"] = CheckStatus.NOT_ASSESSED.value
+            v["trace_id"] = trace.trace_id
         res.sources = [{
             "type": "software_run",
             "software": "PVTP (OpenServer)",
