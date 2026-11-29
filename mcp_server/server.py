@@ -268,7 +268,7 @@ def run_experiment(
 
     temp_f = _temp_c_to_f(normalized["temperature_degC"])
     pressures_psia = [
-        _bara_to_psia(p) for p in normalized["pressure_steps_BARa"]
+        _bara_to_psia(p) for p in normalized.get("pressure_steps_BARa", [])
     ]
 
     try:

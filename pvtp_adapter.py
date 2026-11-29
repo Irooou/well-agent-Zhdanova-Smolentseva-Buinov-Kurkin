@@ -120,18 +120,23 @@ class PVTpAdapter:
         min_press: float,
         max_press: float,
         num_press: int,
+        volume_shifts: dict[int, float] | None = None,
     ) -> tuple[list[dict], list[tuple]]:
-        """CCE в AUTO-режиме — последовательность из макроса Petex + теги из GUI.
+        """CCE в AUTO-режиме. volume_shifts: {индекс компоненты: новый shift}."""
 
-        Порядок обязателен:
-          RUNTEMP -> настройки PSAT -> RANGED_PSAT -> настройки CCE -> CCE.
-        """
         stream = 0
         prefix = f"PVT.CALCUL[{stream}]"
 
         self.cmd("PVT.COPYSTREAMBASE_TO_STREAMRUN")
 
-        # Расчётная температура в runtime.
+        # Shift'ы пишем ПОСЛЕ копирования — иначе их сотрёт копия базы.
+        if volume_shifts:
+            for i, value in volume_shifts.items():
+                self.set(
+                    f"PVT.STREAMRUN[{stream}].VOLSHIFTS[{i}]",
+                    value,
+                )
+
         self.set_raw(f"PVT.STREAMRUN[{stream}].RUNTEMP", min_temp)
 
         # 1. Настройки давления насыщения по диапазону температур
