@@ -4,6 +4,7 @@ import json
 
 from pathlib import Path
 from jsonschema import Draft202012Validator, FormatChecker
+from uuid import uuid4
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -113,6 +114,7 @@ def to_internal_request(request: dict) -> dict:
         },
     }
 
+
 def load_trace(trace_id: str) -> list[dict]:
 
     log_path = ROOT / "logs" / "trace_log.jsonl"
@@ -161,6 +163,44 @@ def load_trace(trace_id: str) -> list[dict]:
 
     return []
 
+
+def to_external_sources(result: dict) -> list:
+
+    sources = []
+
+    for source in result.get("sources", []):
+
+        item = {
+            "source_id": source.get(
+                "source_id",
+                f"src-{uuid4().hex[:12]}",
+            ),
+            "file": source.get("file", ""),
+            "sha256": source.get("sha256", ""),
+            "raw_text": source.get("raw_text", ""),
+            "confirmation_status": source.get(
+                "confirmation_status",
+                "confirmed",
+            ),
+        }
+
+        for key in (
+            "type",
+            "software",
+            "tool",
+            "experiment",
+            "stream",
+            "unit",
+        ):
+
+            if source.get(key) is not None:
+                item[key] = source[key]
+
+        sources.append(item)
+
+    return sources
+
+
 def to_external_result(result: dict) -> dict:
 
     status_map = {
@@ -202,6 +242,7 @@ def to_external_result(result: dict) -> dict:
             ),
             "trace_id": result["trace_id"],
         })
+
     message = result["user_message"]
 
     if (
@@ -221,8 +262,8 @@ def to_external_result(result: dict) -> dict:
         "status": status,
         "message": message,
         "errors": errors,
-        "values": [],
-        "sources": [],
+        "values": result.get("values", []),
+        "sources": to_external_sources(result),
         "pending_confirmation": None,
         "trace": load_trace(result["trace_id"]),
     }

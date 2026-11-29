@@ -1,1 +1,15 @@
-Участник 4
+{
+  "request_id": "req-err-001",
+  "task_type": "run_experiment",
+  "model_id": "исходная_модель",
+  "experiment": {
+    "type": "CCE",
+    "stream": "Oil",
+    "parameters": {
+      "pressure_steps": [
+        {"value": 100, "unit": "psia"},
+        {"value": 3400, "unit": "psia"}
+      ]
+    }
+  }
+}
