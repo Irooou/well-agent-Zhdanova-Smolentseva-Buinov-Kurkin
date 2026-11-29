@@ -1,0 +1,242 @@
+{
+  "2f39e114-9f46-46dc-85f1-7c44765a6829": {
+    "hash": "37d69b2557b15bb0d097668fcfef1c082846c8ec8c235f3d045e1f77b7d30e88",
+    "trace_id": "trc-dd441d051775",
+    "status": "SUCCESS",
+    "results": {
+      "source": "TEST_ADAPTER",
+      "note": "Имитация вызова. Это НЕ расчёт PVTP, числовые свойства не формируются.",
+      "experiment": "CCE",
+      "stream": "Stream 1",
+      "conditions": {
+        "temperature_degC": 90.0,
+        "pressure_steps_BARa": [
+          350.0,
+          300.0,
+          250.0
+        ]
+      },
+      "mcp_trace_id": "b17300fa-d713-4b44-a3b4-bd0aa3551bc2"
+    }
+  },
+  "0c053e77-5f0f-41a2-9281-57231f128728": {
+    "hash": "a88059af512488b4ad4ba4d004426718a8827c7ef8ee94472d18b480c74ee4a9",
+    "trace_id": "trc-5c3b67a5e48e",
+    "status": "SUCCESS",
+    "results": {
+      "source": "TEST_ADAPTER",
+      "note": "Имитация вызова. Это НЕ расчёт PVTP, числовые свойства не формируются.",
+      "experiment": "CCE",
+      "stream": "Stream 1",
+      "conditions": {
+        "temperature_degC": 90.0,
+        "pressure_steps_BARa": [
+          350.0,
+          300.0,
+          250.0
+        ]
+      },
+      "mcp_trace_id": "bea1117a-9c4c-4d9c-b03e-571eab351e29"
+    }
+  },
+  "ebda1d72-adcd-4d2d-a50d-4889743baab5": {
+    "hash": "63db20a8c825377d965fafd0eb6925fd1ac25d00d34971bfe5d9eacd3fc251f5",
+    "trace_id": "trc-bb06e98c48c4",
+    "status": "SUCCESS",
+    "results": {
+      "source": "TEST_ADAPTER",
+      "note": "Имитация вызова. Это НЕ расчёт PVTP, числовые свойства не формируются.",
+      "experiment": "CCE",
+      "stream": "Stream 1",
+      "conditions": {
+        "temperature_degC": 90.0,
+        "pressure_steps_BARa": [
+          350.0,
+          300.0,
+          250.0
+        ]
+      },
+      "mcp_trace_id": "ea597bab-4f14-43be-aa33-5d401b876687"
+    }
+  },
+  "5ce2fa55-c055-4a9e-8aa7-470945be1b4b": {
+    "hash": "b4e566e8596f4461252e9b51ee99ab9ebac0e7b59f16511e2721670e8a6dd05c",
+    "trace_id": "trc-90670c9ac39b",
+    "status": "SUCCESS",
+    "results": {
+      "source": "TEST_ADAPTER",
+      "note": "Имитация вызова. Это НЕ расчёт PVTP, числовые свойства не формируются.",
+      "experiment": "CCE",
+      "stream": "Stream 1",
+      "conditions": {
+        "temperature_degC": 90.0,
+        "pressure_steps_BARa": [
+          350.0,
+          300.0,
+          250.0
+        ]
+      },
+      "mcp_trace_id": "11b42435-3b73-44e0-8112-de0fc8ede6fd"
+    }
+  },
+  "6b66fb11-e108-4942-99c2-7ba959071176": {
+    "hash": "2c7d0de04f67cbd3701723d3b240089abd420c69e3e7dcc8611781671044b278",
+    "trace_id": "trc-cd47315f3736",
+    "status": "SUCCESS",
+    "results": {
+      "source": "TEST_ADAPTER",
+      "note": "Имитация вызова. Это НЕ расчёт PVTP, числовые свойства не формируются.",
+      "experiment": "CCE",
+      "stream": "Stream 1",
+      "conditions": {
+        "temperature_degC": 90.0,
+        "pressure_steps_BARa": [
+          350.0,
+          300.0,
+          250.0
+        ]
+      },
+      "mcp_trace_id": "0cbfcce3-d32a-48d9-af45-7393a6735d37"
+    }
+  },
+  "cda9182f-759b-4bde-a543-55f84b5cdc8b": {
+    "hash": "8638b2de34c1ac14add831355b177bb29710f1001bf30ae0b3da63b7c6b3b561",
+    "trace_id": "trc-7b946d36b17d",
+    "status": "SUCCESS",
+    "results": {
+      "source": "TEST_ADAPTER",
+      "note": "Имитация вызова. Это НЕ расчёт PVTP, числовые свойства не формируются.",
+      "experiment": "CCE",
+      "stream": "Stream 1",
+      "conditions": {
+        "temperature_degC": 90.0,
+        "pressure_steps_BARa": [
+          350.0,
+          300.0,
+          250.0
+        ]
+      },
+      "mcp_trace_id": "5d677462-de8b-4995-b2c8-d33749af69ec"
+    }
+  },
+  "c864b2fd-4c15-4896-adda-1ba86c1e60bd": {
+    "hash": "388046a07a00d4fca09959a662520bfb30ef2c22efcd072d50a1216b82f8180b",
+    "trace_id": "trc-61777293c23f",
+    "status": "SUCCESS",
+    "results": {
+      "source": "TEST_ADAPTER",
+      "note": "Имитация вызова. Это НЕ расчёт PVTP, числовые свойства не формируются.",
+      "experiment": "CCE",
+      "stream": "Stream 1",
+      "conditions": {
+        "temperature_degC": 90.0,
+        "pressure_steps_BARa": [
+          350.0,
+          300.0,
+          250.0
+        ]
+      },
+      "mcp_trace_id": "3a10da2f-751b-44c5-8ee9-767ba245a83e"
+    }
+  },
+  "4e568bb7-d470-4340-9b1f-8cd0aa9a228e": {
+    "hash": "65b64cee7592f8c7e4f8cff26d091466cde7bcccc7c6e1d207f03c4bf3241963",
+    "trace_id": "trc-ec0a09771aa5",
+    "status": "SUCCESS",
+    "results": {
+      "source": "TEST_ADAPTER",
+      "note": "Имитация вызова. Это НЕ расчёт PVTP, числовые свойства не формируются.",
+      "experiment": "CCE",
+      "stream": "Stream 1",
+      "conditions": {
+        "temperature_degC": 90.0,
+        "pressure_steps_BARa": [
+          350.0,
+          300.0,
+          250.0
+        ]
+      },
+      "mcp_trace_id": "3e2aa35d-e72d-424d-b9c5-2a43bda75eb5"
+    }
+  },
+  "bf30c5c5-2685-4d87-9839-eb437b03218d": {
+    "hash": "6f2d50198f983a980b30beeb7a30821b8ca90e0db5db45c49d60472b9e98cafb",
+    "trace_id": "trc-bac39047bece",
+    "status": "SUCCESS",
+    "results": {
+      "source": "TEST_ADAPTER",
+      "note": "Имитация вызова. Это НЕ расчёт PVTP, числовые свойства не формируются.",
+      "experiment": "CCE",
+      "stream": "Stream 1",
+      "conditions": {
+        "temperature_degC": 90.0,
+        "pressure_steps_BARa": [
+          350.0,
+          300.0,
+          250.0
+        ]
+      },
+      "mcp_trace_id": "1266b692-d339-4a18-adc9-7c0ff0d33786"
+    }
+  },
+  "4e4152a8-f154-4db9-beab-49a9d795a544": {
+    "hash": "3ccc33a49b6b43d9d1a435a7c2bfe3a79927a23701542632295432dd41b8daf0",
+    "trace_id": "trc-63e914385624",
+    "status": "SUCCESS",
+    "results": {
+      "source": "TEST_ADAPTER",
+      "note": "Имитация вызова. Это НЕ расчёт PVTP, числовые свойства не формируются.",
+      "experiment": "CCE",
+      "stream": "Stream 1",
+      "conditions": {
+        "temperature_degC": 90.0,
+        "pressure_steps_BARa": [
+          350.0,
+          300.0,
+          250.0
+        ]
+      },
+      "mcp_trace_id": "b45d056d-3890-4ca1-98f8-56b063d9468e"
+    }
+  },
+  "1790c242-2f0d-4673-9705-ab5d66de15b4": {
+    "hash": "bb4b59005ab16eace91d66ef4b29669e544649ce3e39b5a2068276b76a439994",
+    "trace_id": "trc-68132121653f",
+    "status": "SUCCESS",
+    "results": {
+      "source": "TEST_ADAPTER",
+      "note": "Имитация вызова. Это НЕ расчёт PVTP, числовые свойства не формируются.",
+      "experiment": "CCE",
+      "stream": "Stream 1",
+      "conditions": {
+        "temperature_degC": 90.0,
+        "pressure_steps_BARa": [
+          350.0,
+          300.0,
+          250.0
+        ]
+      },
+      "mcp_trace_id": "94dae518-1916-482e-8efa-5152c8274c5b"
+    }
+  },
+  "7598a314-5e9c-46d0-a821-d334a21cfc43": {
+    "hash": "bacb7919242d3df10bbbba720c2f1ca552fbd1f3bf8e4a1280bbe35d916a57b9",
+    "trace_id": "trc-bfb8d55d538e",
+    "status": "SUCCESS",
+    "results": {
+      "source": "TEST_ADAPTER",
+      "note": "Имитация вызова. Это НЕ расчёт PVTP, числовые свойства не формируются.",
+      "experiment": "CCE",
+      "stream": "Stream 1",
+      "conditions": {
+        "temperature_degC": 90.0,
+        "pressure_steps_BARa": [
+          350.0,
+          300.0,
+          250.0
+        ]
+      },
+      "mcp_trace_id": "6e0ec656-1b26-46b0-905d-47e301922328"
+    }
+  }
+}
