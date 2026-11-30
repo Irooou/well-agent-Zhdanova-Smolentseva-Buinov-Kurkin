@@ -18,6 +18,11 @@ from src.agent.contracts import (
 from src.agent.parser import parse_request
 from src.agent.loop import PVTAgent, load_rules
 from src.agent.mcp_adapter import McpPVTPAdapter
+from src.agent.report import (
+    get_git_info,
+    get_llm_offset,
+    save_report,
+)
 
 
 ROOT = Path(__file__).resolve().parent
@@ -82,8 +87,7 @@ def failure(
 
     return result
 
-
-def run(request, ctx=None) -> dict:
+def _run(request, ctx=None) -> dict:
 
     """Обработка запроса согласно внешней JSON-схеме."""
 
@@ -208,3 +212,27 @@ def run(request, ctx=None) -> dict:
     result = agent.handle(internal).to_dict()
 
     return to_external_result(result)
+def run(request, ctx=None) -> dict:
+    """Запуск агента с сохранением полного журнала."""
+
+    started_at = datetime.now(timezone.utc).isoformat()
+    git_info = get_git_info()
+    llm_offset = get_llm_offset()
+
+    test_mode = (
+        isinstance(ctx, dict)
+        and ctx.get("test_mode") is True
+    )
+
+    response = _run(request, ctx)
+
+    save_report(
+        request=request,
+        response=response,
+        test_mode=test_mode,
+        started_at=started_at,
+        git_info=git_info,
+        llm_offset=llm_offset,
+    )
+
+    return response
