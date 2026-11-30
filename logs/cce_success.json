@@ -1,0 +1,166 @@
+{
+  "commit_sha": "7effe82bf218a0a51fff56c8b84a4b8385dfeed8",
+  "working_tree_clean": false,
+  "started_at": "2026-11-30T08:12:24.158520+00:00",
+  "finished_at": "2026-11-30T08:12:25.490374+00:00",
+  "request_id": "affc51d5-4180-4d1b-b434-1814e5c068ef",
+  "trace_id": "trc-88b75d546b8c",
+  "test_mode": false,
+  "request": {
+    "request_id": "affc51d5-4180-4d1b-b434-1814e5c068ef",
+    "session_id": "03622bc3-bf4e-4948-a850-468e21e633f7",
+    "user_text": "Выполни расчёт CCE (исследование постоянного состава) для модели исходная_модель. request_id: cce-20261130"
+  },
+  "llm": [
+    {
+      "request_id": "affc51d5-4180-4d1b-b434-1814e5c068ef",
+      "component": "llm",
+      "action": "parse_request",
+      "timestamp": "2026-11-30T08:12:24.343162+00:00",
+      "status": "SUCCESS",
+      "parsed_request": {
+        "request_id": "affc51d5-4180-4d1b-b434-1814e5c068ef",
+        "task_type": "run_experiment",
+        "model_id": "исходная_модель",
+        "experiment": {
+          "type": "CCE",
+          "stream": null,
+          "parameters": {
+            "temperature": null,
+            "pressure_steps": null
+          }
+        }
+      },
+      "duration_ms": 1117.38
+    }
+  ],
+  "tool_calls": [],
+  "trace": [
+    {
+      "trace_id": "trc-88b75d546b8c",
+      "step": "agent: получен запрос",
+      "status": "OK",
+      "arguments": {
+        "request_id": "affc51d5-4180-4d1b-b434-1814e5c068ef",
+        "task_type": "run_experiment",
+        "model_id": "исходная_модель",
+        "experiment": {
+          "type": "CCE",
+          "stream": null,
+          "parameters": {
+            "temperature": null,
+            "pressure_steps": null
+          }
+        }
+      }
+    },
+    {
+      "trace_id": "trc-88b75d546b8c",
+      "step": "validator: проверка входа",
+      "status": "FAILED",
+      "response": [
+        {
+          "code": "MISSING_REQUIRED_FIELD",
+          "field": "experiment.stream"
+        },
+        {
+          "code": "MISSING_REQUIRED_FIELD",
+          "field": "experiment.parameters.temperature"
+        },
+        {
+          "code": "MISSING_REQUIRED_FIELD",
+          "field": "experiment.parameters.pressure_steps"
+        }
+      ]
+    },
+    {
+      "trace_id": "trc-88b75d546b8c",
+      "step": "agent: сформирован ответ",
+      "status": "NEEDS_CLARIFICATION",
+      "response": {
+        "error_code": "MISSING_REQUIRED_FIELD",
+        "mcp_tool_called": false
+      }
+    }
+  ],
+  "final_response": {
+    "request_id": "affc51d5-4180-4d1b-b434-1814e5c068ef",
+    "trace_id": "trc-88b75d546b8c",
+    "status": "NEEDS_CLARIFICATION",
+    "message": "Нужно уточнение — расчёт не запускался.\n1) [MISSING_REQUIRED_FIELD] experiment.stream: Не указан поток (stream) PVTP. Ожидается: имя потока.\n2) [MISSING_REQUIRED_FIELD] experiment.parameters.temperature: Для эксперимента CCE обязателен параметр «temperature»; значение не подставляется. Ожидается: {\"value\": <число>, \"unit\": \"degC|degF|K\"}.\n3) [MISSING_REQUIRED_FIELD] experiment.parameters.pressure_steps: Для эксперимента CCE обязателен параметр «pressure_steps»; значение не подставляется. Ожидается: [{\"value\": <число>, \"unit\": \"BARa|psia|...\"}, ...].\nЗначения не подставлялись автоматически; MCP-инструмент и ПО не вызывались.",
+    "errors": [
+      {
+        "code": "MISSING_REQUIRED_FIELD",
+        "message": "Не указан поток (stream) PVTP.",
+        "trace_id": "trc-88b75d546b8c",
+        "field": "experiment.stream",
+        "source": "запрос пользователя"
+      },
+      {
+        "code": "MISSING_REQUIRED_FIELD",
+        "message": "Для эксперимента CCE обязателен параметр «temperature»; значение не подставляется.",
+        "trace_id": "trc-88b75d546b8c",
+        "field": "experiment.parameters.temperature",
+        "source": "запрос пользователя"
+      },
+      {
+        "code": "MISSING_REQUIRED_FIELD",
+        "message": "Для эксперимента CCE обязателен параметр «pressure_steps»; значение не подставляется.",
+        "trace_id": "trc-88b75d546b8c",
+        "field": "experiment.parameters.pressure_steps",
+        "source": "запрос пользователя"
+      }
+    ],
+    "values": [],
+    "sources": [],
+    "pending_confirmation": null,
+    "trace": [
+      {
+        "trace_id": "trc-88b75d546b8c",
+        "step": "agent: получен запрос",
+        "status": "OK",
+        "arguments": {
+          "request_id": "affc51d5-4180-4d1b-b434-1814e5c068ef",
+          "task_type": "run_experiment",
+          "model_id": "исходная_модель",
+          "experiment": {
+            "type": "CCE",
+            "stream": null,
+            "parameters": {
+              "temperature": null,
+              "pressure_steps": null
+            }
+          }
+        }
+      },
+      {
+        "trace_id": "trc-88b75d546b8c",
+        "step": "validator: проверка входа",
+        "status": "FAILED",
+        "response": [
+          {
+            "code": "MISSING_REQUIRED_FIELD",
+            "field": "experiment.stream"
+          },
+          {
+            "code": "MISSING_REQUIRED_FIELD",
+            "field": "experiment.parameters.temperature"
+          },
+          {
+            "code": "MISSING_REQUIRED_FIELD",
+            "field": "experiment.parameters.pressure_steps"
+          }
+        ]
+      },
+      {
+        "trace_id": "trc-88b75d546b8c",
+        "step": "agent: сформирован ответ",
+        "status": "NEEDS_CLARIFICATION",
+        "response": {
+          "error_code": "MISSING_REQUIRED_FIELD",
+          "mcp_tool_called": false
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,523 @@
+{
+  "commit_sha": "7effe82bf218a0a51fff56c8b84a4b8385dfeed8",
+  "working_tree_clean": false,
+  "started_at": "2026-11-30T08:16:50.666538+00:00",
+  "finished_at": "2026-11-30T08:17:06.837161+00:00",
+  "request_id": "d144b89d-d5ac-4b3f-8068-975a3c2819e8",
+  "trace_id": "trc-09e3cbfd0a14",
+  "test_mode": false,
+  "request": {
+    "request_id": "d144b89d-d5ac-4b3f-8068-975a3c2819e8",
+    "session_id": "03622bc3-bf4e-4948-a850-468e21e633f7",
+    "user_text": "посчитай CCE по исходной_модели, поток WellStream, температура 109 °C, давление 500, 450, 400, 350, 300, 250, 200, 150, 100, 50 BARa"
+  },
+  "llm": [
+    {
+      "request_id": "d144b89d-d5ac-4b3f-8068-975a3c2819e8",
+      "component": "llm",
+      "action": "parse_request",
+      "timestamp": "2026-11-30T08:16:50.786075+00:00",
+      "status": "SUCCESS",
+      "parsed_request": {
+        "request_id": "d144b89d-d5ac-4b3f-8068-975a3c2819e8",
+        "task_type": "run_experiment",
+        "model_id": "исходная_модель",
+        "experiment": {
+          "type": "CCE",
+          "stream": "WellStream",
+          "parameters": {
+            "temperature": {
+              "value": 109,
+              "unit": "degC"
+            },
+            "pressure_steps": [
+              {
+                "value": 500,
+                "unit": "BARa"
+              },
+              {
+                "value": 450,
+                "unit": "BARa"
+              },
+              {
+                "value": 400,
+                "unit": "BARa"
+              },
+              {
+                "value": 350,
+                "unit": "BARa"
+              },
+              {
+                "value": 300,
+                "unit": "BARa"
+              },
+              {
+                "value": 250,
+                "unit": "BARa"
+              },
+              {
+                "value": 200,
+                "unit": "BARa"
+              },
+              {
+                "value": 150,
+                "unit": "BARa"
+              },
+              {
+                "value": 100,
+                "unit": "BARa"
+              },
+              {
+                "value": 50,
+                "unit": "BARa"
+              }
+            ]
+          }
+        }
+      },
+      "duration_ms": 1324.23
+    }
+  ],
+  "tool_calls": [
+    {
+      "trace_id": "trc-09e3cbfd0a14",
+      "step": "mcp: вызов инструмента (попытка 1)",
+      "status": "LICENSE_BUSY",
+      "tool": "run_experiment",
+      "arguments": {
+        "model_id": "исходная_модель",
+        "type": "CCE",
+        "stream": "WellStream",
+        "temperature_degC": 109.0,
+        "pressure_steps_BARa": [
+          500.0,
+          450.0,
+          400.0,
+          350.0,
+          300.0,
+          250.0,
+          200.0,
+          150.0,
+          100.0,
+          50.0
+        ]
+      },
+      "response": "Команда 'PVT.OPENFILE(\"C:\\Temp\\Example1_Oil_Sample.pvi\")' -> код 22: No OpenServer license available",
+      "duration_ms": 7604.25
+    },
+    {
+      "trace_id": "trc-09e3cbfd0a14",
+      "step": "mcp: вызов инструмента (попытка 2)",
+      "status": "LICENSE_BUSY",
+      "tool": "run_experiment",
+      "arguments": {
+        "model_id": "исходная_модель",
+        "type": "CCE",
+        "stream": "WellStream",
+        "temperature_degC": 109.0,
+        "pressure_steps_BARa": [
+          500.0,
+          450.0,
+          400.0,
+          350.0,
+          300.0,
+          250.0,
+          200.0,
+          150.0,
+          100.0,
+          50.0
+        ]
+      },
+      "response": "Команда 'PVT.OPENFILE(\"C:\\Temp\\Example1_Oil_Sample.pvi\")' -> код 22: No OpenServer license available",
+      "duration_ms": 1512.72
+    },
+    {
+      "trace_id": "trc-09e3cbfd0a14",
+      "step": "mcp: вызов инструмента (попытка 3)",
+      "status": "LICENSE_BUSY",
+      "tool": "run_experiment",
+      "arguments": {
+        "model_id": "исходная_модель",
+        "type": "CCE",
+        "stream": "WellStream",
+        "temperature_degC": 109.0,
+        "pressure_steps_BARa": [
+          500.0,
+          450.0,
+          400.0,
+          350.0,
+          300.0,
+          250.0,
+          200.0,
+          150.0,
+          100.0,
+          50.0
+        ]
+      },
+      "response": "Команда 'PVT.OPENFILE(\"C:\\Temp\\Example1_Oil_Sample.pvi\")' -> код 22: No OpenServer license available",
+      "duration_ms": 1575.09
+    }
+  ],
+  "trace": [
+    {
+      "trace_id": "trc-09e3cbfd0a14",
+      "step": "agent: получен запрос",
+      "status": "OK",
+      "arguments": {
+        "request_id": "d144b89d-d5ac-4b3f-8068-975a3c2819e8",
+        "task_type": "run_experiment",
+        "model_id": "исходная_модель",
+        "experiment": {
+          "type": "CCE",
+          "stream": "WellStream",
+          "parameters": {
+            "temperature": {
+              "value": 109,
+              "unit": "degC"
+            },
+            "pressure_steps": [
+              {
+                "value": 500,
+                "unit": "BARa"
+              },
+              {
+                "value": 450,
+                "unit": "BARa"
+              },
+              {
+                "value": 400,
+                "unit": "BARa"
+              },
+              {
+                "value": 350,
+                "unit": "BARa"
+              },
+              {
+                "value": 300,
+                "unit": "BARa"
+              },
+              {
+                "value": 250,
+                "unit": "BARa"
+              },
+              {
+                "value": 200,
+                "unit": "BARa"
+              },
+              {
+                "value": 150,
+                "unit": "BARa"
+              },
+              {
+                "value": 100,
+                "unit": "BARa"
+              },
+              {
+                "value": 50,
+                "unit": "BARa"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "trace_id": "trc-09e3cbfd0a14",
+      "step": "validator: проверка входа",
+      "status": "OK",
+      "response": {
+        "type": "CCE",
+        "stream": "WellStream",
+        "temperature_degC": 109.0,
+        "pressure_steps_BARa": [
+          500.0,
+          450.0,
+          400.0,
+          350.0,
+          300.0,
+          250.0,
+          200.0,
+          150.0,
+          100.0,
+          50.0
+        ]
+      }
+    },
+    {
+      "trace_id": "trc-09e3cbfd0a14",
+      "step": "mcp: вызов инструмента (попытка 1)",
+      "status": "LICENSE_BUSY",
+      "tool": "run_experiment",
+      "arguments": {
+        "model_id": "исходная_модель",
+        "type": "CCE",
+        "stream": "WellStream",
+        "temperature_degC": 109.0,
+        "pressure_steps_BARa": [
+          500.0,
+          450.0,
+          400.0,
+          350.0,
+          300.0,
+          250.0,
+          200.0,
+          150.0,
+          100.0,
+          50.0
+        ]
+      },
+      "response": "Команда 'PVT.OPENFILE(\"C:\\Temp\\Example1_Oil_Sample.pvi\")' -> код 22: No OpenServer license available",
+      "duration_ms": 7604.25
+    },
+    {
+      "trace_id": "trc-09e3cbfd0a14",
+      "step": "mcp: вызов инструмента (попытка 2)",
+      "status": "LICENSE_BUSY",
+      "tool": "run_experiment",
+      "arguments": {
+        "model_id": "исходная_модель",
+        "type": "CCE",
+        "stream": "WellStream",
+        "temperature_degC": 109.0,
+        "pressure_steps_BARa": [
+          500.0,
+          450.0,
+          400.0,
+          350.0,
+          300.0,
+          250.0,
+          200.0,
+          150.0,
+          100.0,
+          50.0
+        ]
+      },
+      "response": "Команда 'PVT.OPENFILE(\"C:\\Temp\\Example1_Oil_Sample.pvi\")' -> код 22: No OpenServer license available",
+      "duration_ms": 1512.72
+    },
+    {
+      "trace_id": "trc-09e3cbfd0a14",
+      "step": "mcp: вызов инструмента (попытка 3)",
+      "status": "LICENSE_BUSY",
+      "tool": "run_experiment",
+      "arguments": {
+        "model_id": "исходная_модель",
+        "type": "CCE",
+        "stream": "WellStream",
+        "temperature_degC": 109.0,
+        "pressure_steps_BARa": [
+          500.0,
+          450.0,
+          400.0,
+          350.0,
+          300.0,
+          250.0,
+          200.0,
+          150.0,
+          100.0,
+          50.0
+        ]
+      },
+      "response": "Команда 'PVT.OPENFILE(\"C:\\Temp\\Example1_Oil_Sample.pvi\")' -> код 22: No OpenServer license available",
+      "duration_ms": 1575.09
+    },
+    {
+      "trace_id": "trc-09e3cbfd0a14",
+      "step": "agent: сформирован ответ",
+      "status": "LICENSE_BUSY",
+      "response": {
+        "error_code": "LICENSE_BUSY",
+        "mcp_tool_called": true
+      }
+    }
+  ],
+  "final_response": {
+    "request_id": "d144b89d-d5ac-4b3f-8068-975a3c2819e8",
+    "trace_id": "trc-09e3cbfd0a14",
+    "status": "LICENSE_BUSY",
+    "message": "Лицензия PVTP занята. Расчёт не выполнен, повторите запрос позже.",
+    "errors": [
+      {
+        "code": "LICENSE_BUSY",
+        "message": "Лицензия занята; выполнено попыток: 3 из 3.",
+        "trace_id": "trc-09e3cbfd0a14"
+      }
+    ],
+    "values": [],
+    "sources": [],
+    "pending_confirmation": null,
+    "trace": [
+      {
+        "trace_id": "trc-09e3cbfd0a14",
+        "step": "agent: получен запрос",
+        "status": "OK",
+        "arguments": {
+          "request_id": "d144b89d-d5ac-4b3f-8068-975a3c2819e8",
+          "task_type": "run_experiment",
+          "model_id": "исходная_модель",
+          "experiment": {
+            "type": "CCE",
+            "stream": "WellStream",
+            "parameters": {
+              "temperature": {
+                "value": 109,
+                "unit": "degC"
+              },
+              "pressure_steps": [
+                {
+                  "value": 500,
+                  "unit": "BARa"
+                },
+                {
+                  "value": 450,
+                  "unit": "BARa"
+                },
+                {
+                  "value": 400,
+                  "unit": "BARa"
+                },
+                {
+                  "value": 350,
+                  "unit": "BARa"
+                },
+                {
+                  "value": 300,
+                  "unit": "BARa"
+                },
+                {
+                  "value": 250,
+                  "unit": "BARa"
+                },
+                {
+                  "value": 200,
+                  "unit": "BARa"
+                },
+                {
+                  "value": 150,
+                  "unit": "BARa"
+                },
+                {
+                  "value": 100,
+                  "unit": "BARa"
+                },
+                {
+                  "value": 50,
+                  "unit": "BARa"
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "trace_id": "trc-09e3cbfd0a14",
+        "step": "validator: проверка входа",
+        "status": "OK",
+        "response": {
+          "type": "CCE",
+          "stream": "WellStream",
+          "temperature_degC": 109.0,
+          "pressure_steps_BARa": [
+            500.0,
+            450.0,
+            400.0,
+            350.0,
+            300.0,
+            250.0,
+            200.0,
+            150.0,
+            100.0,
+            50.0
+          ]
+        }
+      },
+      {
+        "trace_id": "trc-09e3cbfd0a14",
+        "step": "mcp: вызов инструмента (попытка 1)",
+        "status": "LICENSE_BUSY",
+        "tool": "run_experiment",
+        "arguments": {
+          "model_id": "исходная_модель",
+          "type": "CCE",
+          "stream": "WellStream",
+          "temperature_degC": 109.0,
+          "pressure_steps_BARa": [
+            500.0,
+            450.0,
+            400.0,
+            350.0,
+            300.0,
+            250.0,
+            200.0,
+            150.0,
+            100.0,
+            50.0
+          ]
+        },
+        "response": "Команда 'PVT.OPENFILE(\"C:\\Temp\\Example1_Oil_Sample.pvi\")' -> код 22: No OpenServer license available",
+        "duration_ms": 7604.25
+      },
+      {
+        "trace_id": "trc-09e3cbfd0a14",
+        "step": "mcp: вызов инструмента (попытка 2)",
+        "status": "LICENSE_BUSY",
+        "tool": "run_experiment",
+        "arguments": {
+          "model_id": "исходная_модель",
+          "type": "CCE",
+          "stream": "WellStream",
+          "temperature_degC": 109.0,
+          "pressure_steps_BARa": [
+            500.0,
+            450.0,
+            400.0,
+            350.0,
+            300.0,
+            250.0,
+            200.0,
+            150.0,
+            100.0,
+            50.0
+          ]
+        },
+        "response": "Команда 'PVT.OPENFILE(\"C:\\Temp\\Example1_Oil_Sample.pvi\")' -> код 22: No OpenServer license available",
+        "duration_ms": 1512.72
+      },
+      {
+        "trace_id": "trc-09e3cbfd0a14",
+        "step": "mcp: вызов инструмента (попытка 3)",
+        "status": "LICENSE_BUSY",
+        "tool": "run_experiment",
+        "arguments": {
+          "model_id": "исходная_модель",
+          "type": "CCE",
+          "stream": "WellStream",
+          "temperature_degC": 109.0,
+          "pressure_steps_BARa": [
+            500.0,
+            450.0,
+            400.0,
+            350.0,
+            300.0,
+            250.0,
+            200.0,
+            150.0,
+            100.0,
+            50.0
+          ]
+        },
+        "response": "Команда 'PVT.OPENFILE(\"C:\\Temp\\Example1_Oil_Sample.pvi\")' -> код 22: No OpenServer license available",
+        "duration_ms": 1575.09
+      },
+      {
+        "trace_id": "trc-09e3cbfd0a14",
+        "step": "agent: сформирован ответ",
+        "status": "LICENSE_BUSY",
+        "response": {
+          "error_code": "LICENSE_BUSY",
+          "mcp_tool_called": true
+        }
+      }
+    ]
+  }
+}

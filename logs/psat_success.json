@@ -1,0 +1,3399 @@
+{
+  "commit_sha": "7effe82bf218a0a51fff56c8b84a4b8385dfeed8",
+  "working_tree_clean": false,
+  "started_at": "2026-11-30T08:19:17.745506+00:00",
+  "finished_at": "2026-11-30T08:19:24.403470+00:00",
+  "request_id": "6bee4018-e24b-4172-882e-e8b41832c713",
+  "trace_id": "trc-e3b42e96028d",
+  "test_mode": false,
+  "request": {
+    "request_id": "6bee4018-e24b-4172-882e-e8b41832c713",
+    "session_id": "03622bc3-bf4e-4948-a850-468e21e633f7",
+    "user_text": "посчитай CCE по исходной_модели, поток WellStream, температура 109 °C, давление 500, 450, 400, 350, 300, 250, 200, 150, 100, 50 BARa"
+  },
+  "llm": [
+    {
+      "request_id": "6bee4018-e24b-4172-882e-e8b41832c713",
+      "component": "llm",
+      "action": "parse_request",
+      "timestamp": "2026-11-30T08:19:17.867835+00:00",
+      "status": "SUCCESS",
+      "parsed_request": {
+        "request_id": "6bee4018-e24b-4172-882e-e8b41832c713",
+        "task_type": "run_experiment",
+        "model_id": "исходная_модель",
+        "experiment": {
+          "type": "CCE",
+          "stream": "WellStream",
+          "parameters": {
+            "temperature": {
+              "value": 109,
+              "unit": "degC"
+            },
+            "pressure_steps": [
+              {
+                "value": 500,
+                "unit": "BARa"
+              },
+              {
+                "value": 450,
+                "unit": "BARa"
+              },
+              {
+                "value": 400,
+                "unit": "BARa"
+              },
+              {
+                "value": 350,
+                "unit": "BARa"
+              },
+              {
+                "value": 300,
+                "unit": "BARa"
+              },
+              {
+                "value": 250,
+                "unit": "BARa"
+              },
+              {
+                "value": 200,
+                "unit": "BARa"
+              },
+              {
+                "value": 150,
+                "unit": "BARa"
+              },
+              {
+                "value": 100,
+                "unit": "BARa"
+              },
+              {
+                "value": 50,
+                "unit": "BARa"
+              }
+            ]
+          }
+        }
+      },
+      "duration_ms": 1494.56
+    }
+  ],
+  "tool_calls": [
+    {
+      "trace_id": "trc-e3b42e96028d",
+      "step": "mcp: вызов инструмента (попытка 1)",
+      "status": "SUCCESS",
+      "tool": "run_experiment",
+      "arguments": {
+        "model_id": "исходная_модель",
+        "type": "CCE",
+        "stream": "WellStream",
+        "temperature_degC": 109.0,
+        "pressure_steps_BARa": [
+          500.0,
+          450.0,
+          400.0,
+          350.0,
+          300.0,
+          250.0,
+          200.0,
+          150.0,
+          100.0,
+          50.0
+        ]
+      },
+      "response": {
+        "experiment": "CCE",
+        "temperature_degF": 228.2,
+        "columns": [
+          {
+            "name": "Temperature",
+            "unit": " (deg F)"
+          },
+          {
+            "name": "Pressure",
+            "unit": " (psia)"
+          },
+          {
+            "name": "Saturation Pressure",
+            "unit": " (psia)"
+          },
+          {
+            "name": "Gas Density (EOS)",
+            "unit": " (Kg/m3)"
+          },
+          {
+            "name": "Oil Density (EOS) ",
+            "unit": " (Kg/m3)"
+          },
+          {
+            "name": "Oil Density (S.Katz)",
+            "unit": " (Kg/m3)"
+          },
+          {
+            "name": "Liquid Dropout",
+            "unit": " (percent)"
+          },
+          {
+            "name": "Liq.Drop.  (Psat Vol.)",
+            "unit": " (percent)"
+          },
+          {
+            "name": "Interfacial Tension",
+            "unit": " (dyne/cm)"
+          },
+          {
+            "name": "Gas Viscosity",
+            "unit": " (centipoise)"
+          },
+          {
+            "name": "Oil Viscosity",
+            "unit": " (centipoise)"
+          },
+          {
+            "name": "Gas FVF",
+            "unit": " (ft3/scf)"
+          },
+          {
+            "name": "Oil FVF",
+            "unit": " (RB/STB)"
+          },
+          {
+            "name": "Gas Oil Ratio",
+            "unit": " (scf/STB)"
+          },
+          {
+            "name": "Reservoir CGR",
+            "unit": " (STB/MMscf)"
+          },
+          {
+            "name": "Relative Volume",
+            "unit": ""
+          },
+          {
+            "name": "Enthalpy (Vap.)",
+            "unit": " (BTU/lb)"
+          },
+          {
+            "name": "Enthalpy (Liq.)",
+            "unit": " (BTU/lb)"
+          },
+          {
+            "name": "Specific Enthalpy (Vap)",
+            "unit": " (BTU/lbmol)"
+          },
+          {
+            "name": "Specific Enthalpy (Liq)",
+            "unit": " (BTU/lbmol)"
+          },
+          {
+            "name": "Entropy (Vap.)",
+            "unit": " (BTU/lb.R)"
+          },
+          {
+            "name": "Entropy (Liq.)",
+            "unit": " (BTU/lb.R)"
+          },
+          {
+            "name": "Specific Entropy (Vap)",
+            "unit": " (BTU/lbmol.R)"
+          },
+          {
+            "name": "Specific Entropy (Liq)",
+            "unit": " (BTU/lbmol.R)"
+          },
+          {
+            "name": "Z Factor (Vapour)",
+            "unit": ""
+          },
+          {
+            "name": "Z Factor (Liquid)",
+            "unit": ""
+          },
+          {
+            "name": "Sp Heat (P) (Vapour)",
+            "unit": " (BTU/lb/F)"
+          },
+          {
+            "name": "Sp Heat (P) (Liquid)",
+            "unit": " (BTU/lb/F)"
+          },
+          {
+            "name": "Sp Heat (V) (Vapour)",
+            "unit": " (BTU/lb/F)"
+          },
+          {
+            "name": "Sp Heat (V) (Liquid)",
+            "unit": " (BTU/lb/F)"
+          },
+          {
+            "name": "J T Coeff (Vapour)",
+            "unit": " (degrees F/psi)"
+          },
+          {
+            "name": "J T Coeff (Liquid)",
+            "unit": " (degrees F/psi)"
+          },
+          {
+            "name": "Vapour CGR",
+            "unit": " (STB/MMscf)"
+          },
+          {
+            "name": "Thermal Cond.(Vap)",
+            "unit": " (BTU/hr/ft/F)"
+          },
+          {
+            "name": "Thermal Cond.(Liq)",
+            "unit": " (BTU/hr/ft/F)"
+          },
+          {
+            "name": "Spd Sound (Vapour)",
+            "unit": " (ft/sec)"
+          },
+          {
+            "name": "Spd Sound (Liquid)",
+            "unit": " (ft/sec)"
+          },
+          {
+            "name": "Real Gas FVF",
+            "unit": " (ft3/scf)"
+          },
+          {
+            "name": "Gross Heating Value",
+            "unit": ""
+          },
+          {
+            "name": "Net Heating Value",
+            "unit": ""
+          },
+          {
+            "name": "Recovery Oil",
+            "unit": ""
+          },
+          {
+            "name": "Recovery Gas",
+            "unit": ""
+          },
+          {
+            "name": "Recovery LNG",
+            "unit": ""
+          },
+          {
+            "name": "C1 in Sep. Oil",
+            "unit": ""
+          },
+          {
+            "name": "C1 in Sep. Gas",
+            "unit": ""
+          },
+          {
+            "name": "C1 in Sep. LNG",
+            "unit": ""
+          }
+        ],
+        "rows": [
+          {
+            "Temperature": 228.2,
+            "Pressure": 725.189,
+            "Saturation Pressure": 3411.03,
+            "Gas Density (EOS)": 37.7974,
+            "Oil Density (EOS) ": 754.142,
+            "Oil Density (S.Katz)": 755.332,
+            "Liquid Dropout": 27.0111,
+            "Liq.Drop.  (Psat Vol.)": 75.8108,
+            "Interfacial Tension": 12.8181,
+            "Gas Viscosity": 0.0138155,
+            "Oil Viscosity": 1.59991,
+            "Gas FVF": 0.0250869,
+            "Oil FVF": 1.18758,
+            "Gas Oil Ratio": 190.254,
+            "Reservoir CGR": 1392.27,
+            "Relative Volume": 2.80665,
+            "Enthalpy (Vap.)": 491.657,
+            "Enthalpy (Liq.)": 187.319,
+            "Specific Enthalpy (Vap)": 11036.8,
+            "Specific Enthalpy (Liq)": 30320.4,
+            "Entropy (Vap.)": 1.95987,
+            "Entropy (Liq.)": 0.510488,
+            "Specific Entropy (Vap)": 43.9955,
+            "Specific Entropy (Liq)": 82.63,
+            "Z Factor (Vapour)": 0.934516,
+            "Z Factor (Liquid)": 0.337727,
+            "Sp Heat (P) (Vapour)": 0.58746,
+            "Sp Heat (P) (Liquid)": 0.540654,
+            "Sp Heat (V) (Vapour)": 0.452931,
+            "Sp Heat (V) (Liquid)": 0.497387,
+            "J T Coeff (Vapour)": 0.0445714,
+            "J T Coeff (Liquid)": -0.00561883,
+            "Vapour CGR": 1.53031,
+            "Thermal Cond.(Vap)": "",
+            "Thermal Cond.(Liq)": "",
+            "Spd Sound (Vapour)": 1312.41,
+            "Spd Sound (Liquid)": 926.719,
+            "Real Gas FVF": 0.0250978,
+            "Gross Heating Value": 1891.32,
+            "Net Heating Value": 1732.68,
+            "Recovery Oil": 0.74217,
+            "Recovery Gas": 0.25783,
+            "Recovery LNG": 0.0,
+            "C1 in Sep. Oil": 0.0,
+            "C1 in Sep. Gas": 0.0,
+            "C1 in Sep. LNG": 0.0
+          },
+          {
+            "Temperature": 228.2,
+            "Pressure": 1450.38,
+            "Saturation Pressure": 3411.03,
+            "Gas Density (EOS)": 74.7357,
+            "Oil Density (EOS) ": 720.467,
+            "Oil Density (S.Katz)": 733.68,
+            "Liquid Dropout": 52.4059,
+            "Liq.Drop.  (Psat Vol.)": 82.3439,
+            "Interfacial Tension": 8.01214,
+            "Gas Viscosity": 0.0153223,
+            "Oil Viscosity": 1.04313,
+            "Gas FVF": 0.0121763,
+            "Oil FVF": 1.28668,
+            "Gas Oil Ratio": 365.126,
+            "Reservoir CGR": 1855.76,
+            "Relative Volume": 1.57127,
+            "Enthalpy (Vap.)": 484.465,
+            "Enthalpy (Liq.)": 196.651,
+            "Specific Enthalpy (Vap)": 10437.1,
+            "Specific Enthalpy (Liq)": 26593.1,
+            "Entropy (Vap.)": 1.91148,
+            "Entropy (Liq.)": 0.556132,
+            "Specific Entropy (Vap)": 41.1801,
+            "Specific Entropy (Liq)": 75.2055,
+            "Z Factor (Vapour)": 0.907164,
+            "Z Factor (Liquid)": 0.590683,
+            "Sp Heat (P) (Vapour)": 0.645846,
+            "Sp Heat (P) (Liquid)": 0.547667,
+            "Sp Heat (V) (Vapour)": 0.461179,
+            "Sp Heat (V) (Liquid)": 0.496701,
+            "J T Coeff (Vapour)": 0.0341,
+            "J T Coeff (Liquid)": -0.00532956,
+            "Vapour CGR": 2.33915,
+            "Thermal Cond.(Vap)": "",
+            "Thermal Cond.(Liq)": "",
+            "Spd Sound (Vapour)": 1370.95,
+            "Spd Sound (Liquid)": 1666.47,
+            "Real Gas FVF": 0.0121886,
+            "Gross Heating Value": 1649.92,
+            "Net Heating Value": 1507.5,
+            "Recovery Oil": 0.600446,
+            "Recovery Gas": 0.399554,
+            "Recovery LNG": 0.0,
+            "C1 in Sep. Oil": 0.0,
+            "C1 in Sep. Gas": 0.0,
+            "C1 in Sep. LNG": 0.0
+          },
+          {
+            "Temperature": 228.2,
+            "Pressure": 2175.57,
+            "Saturation Pressure": 3411.03,
+            "Gas Density (EOS)": 112.306,
+            "Oil Density (EOS) ": 692.715,
+            "Oil Density (S.Katz)": 711.633,
+            "Liquid Dropout": 72.7789,
+            "Liq.Drop.  (Psat Vol.)": 88.3534,
+            "Interfacial Tension": 4.8372,
+            "Gas Viscosity": 0.0174801,
+            "Oil Viscosity": 0.744148,
+            "Gas FVF": 0.00807343,
+            "Oil FVF": 1.38009,
+            "Gas Oil Ratio": 544.724,
+            "Reservoir CGR": 2785.48,
+            "Relative Volume": 1.214,
+            "Enthalpy (Vap.)": 470.466,
+            "Enthalpy (Liq.)": 205.921,
+            "Specific Enthalpy (Vap)": 10098.6,
+            "Specific Enthalpy (Liq)": 23995.3,
+            "Entropy (Vap.)": 1.85489,
+            "Entropy (Liq.)": 0.595662,
+            "Specific Entropy (Vap)": 39.8153,
+            "Specific Entropy (Liq)": 69.4104,
+            "Z Factor (Vapour)": 0.902233,
+            "Z Factor (Liquid)": 0.794069,
+            "Sp Heat (P) (Vapour)": 0.690846,
+            "Sp Heat (P) (Liquid)": 0.553881,
+            "Sp Heat (V) (Vapour)": 0.468635,
+            "Sp Heat (V) (Liquid)": 0.496181,
+            "J T Coeff (Vapour)": 0.0253194,
+            "J T Coeff (Liquid)": -0.00510405,
+            "Vapour CGR": 4.88687,
+            "Thermal Cond.(Vap)": "",
+            "Thermal Cond.(Liq)": "",
+            "Spd Sound (Vapour)": 1442.09,
+            "Spd Sound (Liquid)": 2939.79,
+            "Real Gas FVF": 0.00809709,
+            "Gross Heating Value": 1514.83,
+            "Net Heating Value": 1381.44,
+            "Recovery Oil": 0.501854,
+            "Recovery Gas": 0.498146,
+            "Recovery LNG": 0.0,
+            "C1 in Sep. Oil": 0.0,
+            "C1 in Sep. Gas": 0.0,
+            "C1 in Sep. LNG": 0.0
+          },
+          {
+            "Temperature": 228.2,
+            "Pressure": 2900.75,
+            "Saturation Pressure": 3411.03,
+            "Gas Density (EOS)": 149.496,
+            "Oil Density (EOS) ": 666.923,
+            "Oil Density (S.Katz)": 687.777,
+            "Liquid Dropout": 89.4312,
+            "Liq.Drop.  (Psat Vol.)": 94.8233,
+            "Interfacial Tension": 2.78879,
+            "Gas Viscosity": 0.0203211,
+            "Oil Viscosity": 0.550137,
+            "Gas FVF": 0.00615247,
+            "Oil FVF": 1.47957,
+            "Gas Oil Ratio": 742.801,
+            "Reservoir CGR": 6266.51,
+            "Relative Volume": 1.06029,
+            "Enthalpy (Vap.)": 454.928,
+            "Enthalpy (Liq.)": 215.435,
+            "Specific Enthalpy (Vap)": 9905.87,
+            "Specific Enthalpy (Liq)": 21932.0,
+            "Entropy (Vap.)": 1.79407,
+            "Entropy (Liq.)": 0.634766,
+            "Specific Entropy (Vap)": 39.0651,
+            "Specific Entropy (Liq)": 64.6211,
+            "Z Factor (Vapour)": 0.916745,
+            "Z Factor (Liquid)": 0.960753,
+            "Sp Heat (P) (Vapour)": 0.718022,
+            "Sp Heat (P) (Liquid)": 0.559952,
+            "Sp Heat (V) (Vapour)": 0.47493,
+            "Sp Heat (V) (Liquid)": 0.495797,
+            "J T Coeff (Vapour)": 0.018159,
+            "J T Coeff (Liquid)": -0.00490777,
+            "Vapour CGR": 9.35537,
+            "Thermal Cond.(Vap)": "",
+            "Thermal Cond.(Liq)": "",
+            "Spd Sound (Vapour)": 1529.93,
+            "Spd Sound (Liquid)": 42864.1,
+            "Real Gas FVF": 0.00619114,
+            "Gross Heating Value": 1431.03,
+            "Net Heating Value": 1303.22,
+            "Recovery Oil": 0.424988,
+            "Recovery Gas": 0.575012,
+            "Recovery LNG": 0.0,
+            "C1 in Sep. Oil": 0.0,
+            "C1 in Sep. Gas": 0.0,
+            "C1 in Sep. LNG": 0.0
+          },
+          {
+            "Temperature": 228.2,
+            "Pressure": 3625.94,
+            "Saturation Pressure": 3411.03,
+            "Gas Density (EOS)": "",
+            "Oil Density (EOS) ": 651.926,
+            "Oil Density (S.Katz)": 670.241,
+            "Liquid Dropout": 100.0,
+            "Liq.Drop.  (Psat Vol.)": 100.0,
+            "Interfacial Tension": 0.0,
+            "Gas Viscosity": "",
+            "Oil Viscosity": 0.466817,
+            "Gas FVF": "",
+            "Oil FVF": 1.55034,
+            "Gas Oil Ratio": 899.108,
+            "Reservoir CGR": "",
+            "Relative Volume": 0.995743,
+            "Enthalpy (Vap.)": "",
+            "Enthalpy (Liq.)": 222.992,
+            "Specific Enthalpy (Vap)": "",
+            "Specific Enthalpy (Liq)": 20734.6,
+            "Entropy (Vap.)": "",
+            "Entropy (Liq.)": 0.662709,
+            "Specific Entropy (Vap)": "",
+            "Specific Entropy (Liq)": 61.621,
+            "Z Factor (Vapour)": "",
+            "Z Factor (Liquid)": 1.12213,
+            "Sp Heat (P) (Vapour)": "",
+            "Sp Heat (P) (Liquid)": 0.563178,
+            "Sp Heat (V) (Vapour)": "",
+            "Sp Heat (V) (Liquid)": 0.495775,
+            "J T Coeff (Vapour)": "",
+            "J T Coeff (Liquid)": -0.00488103,
+            "Vapour CGR": "",
+            "Thermal Cond.(Vap)": "",
+            "Thermal Cond.(Liq)": "",
+            "Spd Sound (Vapour)": "",
+            "Spd Sound (Liquid)": 4468.35,
+            "Real Gas FVF": "",
+            "Gross Heating Value": 1389.5,
+            "Net Heating Value": 1264.45,
+            "Recovery Oil": 0.379323,
+            "Recovery Gas": 0.620677,
+            "Recovery LNG": 0.0,
+            "C1 in Sep. Oil": 0.0,
+            "C1 in Sep. Gas": 0.0,
+            "C1 in Sep. LNG": 0.0
+          },
+          {
+            "Temperature": 228.2,
+            "Pressure": 4351.13,
+            "Saturation Pressure": 3411.03,
+            "Gas Density (EOS)": "",
+            "Oil Density (EOS) ": 660.501,
+            "Oil Density (S.Katz)": 679.521,
+            "Liquid Dropout": 100.0,
+            "Liq.Drop.  (Psat Vol.)": 100.0,
+            "Interfacial Tension": 0.0,
+            "Gas Viscosity": "",
+            "Oil Viscosity": 0.523802,
+            "Gas FVF": "",
+            "Oil FVF": 1.53021,
+            "Gas Oil Ratio": 899.108,
+            "Reservoir CGR": "",
+            "Relative Volume": 0.982815,
+            "Enthalpy (Vap.)": "",
+            "Enthalpy (Liq.)": 225.042,
+            "Specific Enthalpy (Vap)": "",
+            "Specific Enthalpy (Liq)": 20925.2,
+            "Entropy (Vap.)": "",
+            "Entropy (Liq.)": 0.6607,
+            "Specific Entropy (Vap)": "",
+            "Specific Entropy (Liq)": 61.4343,
+            "Z Factor (Vapour)": "",
+            "Z Factor (Liquid)": 1.32908,
+            "Sp Heat (P) (Vapour)": "",
+            "Sp Heat (P) (Liquid)": 0.559897,
+            "Sp Heat (V) (Vapour)": "",
+            "Sp Heat (V) (Liquid)": 0.496349,
+            "J T Coeff (Vapour)": "",
+            "J T Coeff (Liquid)": -0.00517554,
+            "Vapour CGR": "",
+            "Thermal Cond.(Vap)": "",
+            "Thermal Cond.(Liq)": "",
+            "Spd Sound (Vapour)": "",
+            "Spd Sound (Liquid)": 4663.92,
+            "Real Gas FVF": "",
+            "Gross Heating Value": 1389.5,
+            "Net Heating Value": 1264.45,
+            "Recovery Oil": 0.379323,
+            "Recovery Gas": 0.620677,
+            "Recovery LNG": 0.0,
+            "C1 in Sep. Oil": 0.0,
+            "C1 in Sep. Gas": 0.0,
+            "C1 in Sep. LNG": 0.0
+          },
+          {
+            "Temperature": 228.2,
+            "Pressure": 5076.32,
+            "Saturation Pressure": 3411.03,
+            "Gas Density (EOS)": "",
+            "Oil Density (EOS) ": 668.06,
+            "Oil Density (S.Katz)": 687.914,
+            "Liquid Dropout": 100.0,
+            "Liq.Drop.  (Psat Vol.)": 100.0,
+            "Interfacial Tension": 0.0,
+            "Gas Viscosity": "",
+            "Oil Viscosity": 0.581209,
+            "Gas FVF": "",
+            "Oil FVF": 1.5129,
+            "Gas Oil Ratio": 899.108,
+            "Reservoir CGR": "",
+            "Relative Volume": 0.971695,
+            "Enthalpy (Vap.)": "",
+            "Enthalpy (Liq.)": 227.187,
+            "Specific Enthalpy (Vap)": "",
+            "Specific Enthalpy (Liq)": 21124.7,
+            "Entropy (Vap.)": "",
+            "Entropy (Liq.)": 0.658887,
+            "Specific Entropy (Vap)": "",
+            "Specific Entropy (Liq)": 61.2657,
+            "Z Factor (Vapour)": "",
+            "Z Factor (Liquid)": 1.53305,
+            "Sp Heat (P) (Vapour)": "",
+            "Sp Heat (P) (Liquid)": 0.557235,
+            "Sp Heat (V) (Vapour)": "",
+            "Sp Heat (V) (Liquid)": 0.496852,
+            "J T Coeff (Vapour)": "",
+            "J T Coeff (Liquid)": -0.00540833,
+            "Vapour CGR": "",
+            "Thermal Cond.(Vap)": "",
+            "Thermal Cond.(Liq)": "",
+            "Spd Sound (Vapour)": "",
+            "Spd Sound (Liquid)": 4897.12,
+            "Real Gas FVF": "",
+            "Gross Heating Value": 1389.5,
+            "Net Heating Value": 1264.45,
+            "Recovery Oil": 0.379323,
+            "Recovery Gas": 0.620677,
+            "Recovery LNG": 0.0,
+            "C1 in Sep. Oil": 0.0,
+            "C1 in Sep. Gas": 0.0,
+            "C1 in Sep. LNG": 0.0
+          },
+          {
+            "Temperature": 228.2,
+            "Pressure": 5801.51,
+            "Saturation Pressure": 3411.03,
+            "Gas Density (EOS)": "",
+            "Oil Density (EOS) ": 674.801,
+            "Oil Density (S.Katz)": 695.59,
+            "Liquid Dropout": 100.0,
+            "Liq.Drop.  (Psat Vol.)": 100.0,
+            "Interfacial Tension": 0.0,
+            "Gas Viscosity": "",
+            "Oil Viscosity": 0.638907,
+            "Gas FVF": "",
+            "Oil FVF": 1.49779,
+            "Gas Oil Ratio": 899.108,
+            "Reservoir CGR": "",
+            "Relative Volume": 0.961988,
+            "Enthalpy (Vap.)": "",
+            "Enthalpy (Liq.)": 229.408,
+            "Specific Enthalpy (Vap)": "",
+            "Specific Enthalpy (Liq)": 21331.2,
+            "Entropy (Vap.)": "",
+            "Entropy (Liq.)": 0.657234,
+            "Specific Entropy (Vap)": "",
+            "Specific Entropy (Liq)": 61.112,
+            "Z Factor (Vapour)": "",
+            "Z Factor (Liquid)": 1.73455,
+            "Sp Heat (P) (Vapour)": "",
+            "Sp Heat (P) (Liquid)": 0.555025,
+            "Sp Heat (V) (Vapour)": "",
+            "Sp Heat (V) (Liquid)": 0.497299,
+            "J T Coeff (Vapour)": "",
+            "J T Coeff (Liquid)": -0.00559678,
+            "Vapour CGR": "",
+            "Thermal Cond.(Vap)": "",
+            "Thermal Cond.(Liq)": "",
+            "Spd Sound (Vapour)": "",
+            "Spd Sound (Liquid)": 5152.73,
+            "Real Gas FVF": "",
+            "Gross Heating Value": 1389.5,
+            "Net Heating Value": 1264.45,
+            "Recovery Oil": 0.379323,
+            "Recovery Gas": 0.620677,
+            "Recovery LNG": 0.0,
+            "C1 in Sep. Oil": 0.0,
+            "C1 in Sep. Gas": 0.0,
+            "C1 in Sep. LNG": 0.0
+          },
+          {
+            "Temperature": 228.2,
+            "Pressure": 6526.7,
+            "Saturation Pressure": 3411.03,
+            "Gas Density (EOS)": "",
+            "Oil Density (EOS) ": 680.87,
+            "Oil Density (S.Katz)": 702.673,
+            "Liquid Dropout": 100.0,
+            "Liq.Drop.  (Psat Vol.)": 100.0,
+            "Interfacial Tension": 0.0,
+            "Gas Viscosity": "",
+            "Oil Viscosity": 0.696775,
+            "Gas FVF": "",
+            "Oil FVF": 1.48444,
+            "Gas Oil Ratio": 899.108,
+            "Reservoir CGR": "",
+            "Relative Volume": 0.953414,
+            "Enthalpy (Vap.)": "",
+            "Enthalpy (Liq.)": 231.689,
+            "Specific Enthalpy (Vap)": "",
+            "Specific Enthalpy (Liq)": 21543.3,
+            "Entropy (Vap.)": "",
+            "Entropy (Liq.)": 0.655713,
+            "Specific Entropy (Vap)": "",
+            "Specific Entropy (Liq)": 60.9705,
+            "Z Factor (Vapour)": "",
+            "Z Factor (Liquid)": 1.93398,
+            "Sp Heat (P) (Vapour)": "",
+            "Sp Heat (P) (Liquid)": 0.553156,
+            "Sp Heat (V) (Vapour)": "",
+            "Sp Heat (V) (Liquid)": 0.497699,
+            "J T Coeff (Vapour)": "",
+            "J T Coeff (Liquid)": -0.00575231,
+            "Vapour CGR": "",
+            "Thermal Cond.(Vap)": "",
+            "Thermal Cond.(Liq)": "",
+            "Spd Sound (Vapour)": "",
+            "Spd Sound (Liquid)": 5424.07,
+            "Real Gas FVF": "",
+            "Gross Heating Value": 1389.5,
+            "Net Heating Value": 1264.45,
+            "Recovery Oil": 0.379323,
+            "Recovery Gas": 0.620677,
+            "Recovery LNG": 0.0,
+            "C1 in Sep. Oil": 0.0,
+            "C1 in Sep. Gas": 0.0,
+            "C1 in Sep. LNG": 0.0
+          },
+          {
+            "Temperature": 228.2,
+            "Pressure": 7251.89,
+            "Saturation Pressure": 3411.03,
+            "Gas Density (EOS)": "",
+            "Oil Density (EOS) ": 686.377,
+            "Oil Density (S.Katz)": 709.258,
+            "Liquid Dropout": 100.0,
+            "Liq.Drop.  (Psat Vol.)": 100.0,
+            "Interfacial Tension": 0.0,
+            "Gas Viscosity": "",
+            "Oil Viscosity": 0.754704,
+            "Gas FVF": "",
+            "Oil FVF": 1.47253,
+            "Gas Oil Ratio": 899.108,
+            "Reservoir CGR": "",
+            "Relative Volume": 0.945764,
+            "Enthalpy (Vap.)": "",
+            "Enthalpy (Liq.)": 234.02,
+            "Specific Enthalpy (Vap)": "",
+            "Specific Enthalpy (Liq)": 21760.0,
+            "Entropy (Vap.)": "",
+            "Entropy (Liq.)": 0.654303,
+            "Specific Entropy (Vap)": "",
+            "Specific Entropy (Liq)": 60.8394,
+            "Z Factor (Vapour)": "",
+            "Z Factor (Liquid)": 2.13162,
+            "Sp Heat (P) (Vapour)": "",
+            "Sp Heat (P) (Liquid)": 0.551553,
+            "Sp Heat (V) (Vapour)": "",
+            "Sp Heat (V) (Liquid)": 0.498061,
+            "J T Coeff (Vapour)": "",
+            "J T Coeff (Liquid)": -0.00588273,
+            "Vapour CGR": "",
+            "Thermal Cond.(Vap)": "",
+            "Thermal Cond.(Liq)": "",
+            "Spd Sound (Vapour)": "",
+            "Spd Sound (Liquid)": 5708.0,
+            "Real Gas FVF": "",
+            "Gross Heating Value": 1389.5,
+            "Net Heating Value": 1264.45,
+            "Recovery Oil": 0.379323,
+            "Recovery Gas": 0.620677,
+            "Recovery LNG": 0.0,
+            "C1 in Sep. Oil": 0.0,
+            "C1 in Sep. Gas": 0.0,
+            "C1 in Sep. LNG": 0.0
+          }
+        ],
+        "mcp_trace_id": "dd838936-5cab-4f6e-9432-5b15a0f5f024"
+      },
+      "duration_ms": 4969.79
+    }
+  ],
+  "trace": [
+    {
+      "trace_id": "trc-e3b42e96028d",
+      "step": "agent: получен запрос",
+      "status": "OK",
+      "arguments": {
+        "request_id": "6bee4018-e24b-4172-882e-e8b41832c713",
+        "task_type": "run_experiment",
+        "model_id": "исходная_модель",
+        "experiment": {
+          "type": "CCE",
+          "stream": "WellStream",
+          "parameters": {
+            "temperature": {
+              "value": 109,
+              "unit": "degC"
+            },
+            "pressure_steps": [
+              {
+                "value": 500,
+                "unit": "BARa"
+              },
+              {
+                "value": 450,
+                "unit": "BARa"
+              },
+              {
+                "value": 400,
+                "unit": "BARa"
+              },
+              {
+                "value": 350,
+                "unit": "BARa"
+              },
+              {
+                "value": 300,
+                "unit": "BARa"
+              },
+              {
+                "value": 250,
+                "unit": "BARa"
+              },
+              {
+                "value": 200,
+                "unit": "BARa"
+              },
+              {
+                "value": 150,
+                "unit": "BARa"
+              },
+              {
+                "value": 100,
+                "unit": "BARa"
+              },
+              {
+                "value": 50,
+                "unit": "BARa"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "trace_id": "trc-e3b42e96028d",
+      "step": "validator: проверка входа",
+      "status": "OK",
+      "response": {
+        "type": "CCE",
+        "stream": "WellStream",
+        "temperature_degC": 109.0,
+        "pressure_steps_BARa": [
+          500.0,
+          450.0,
+          400.0,
+          350.0,
+          300.0,
+          250.0,
+          200.0,
+          150.0,
+          100.0,
+          50.0
+        ]
+      }
+    },
+    {
+      "trace_id": "trc-e3b42e96028d",
+      "step": "mcp: вызов инструмента (попытка 1)",
+      "status": "SUCCESS",
+      "tool": "run_experiment",
+      "arguments": {
+        "model_id": "исходная_модель",
+        "type": "CCE",
+        "stream": "WellStream",
+        "temperature_degC": 109.0,
+        "pressure_steps_BARa": [
+          500.0,
+          450.0,
+          400.0,
+          350.0,
+          300.0,
+          250.0,
+          200.0,
+          150.0,
+          100.0,
+          50.0
+        ]
+      },
+      "response": {
+        "experiment": "CCE",
+        "temperature_degF": 228.2,
+        "columns": [
+          {
+            "name": "Temperature",
+            "unit": " (deg F)"
+          },
+          {
+            "name": "Pressure",
+            "unit": " (psia)"
+          },
+          {
+            "name": "Saturation Pressure",
+            "unit": " (psia)"
+          },
+          {
+            "name": "Gas Density (EOS)",
+            "unit": " (Kg/m3)"
+          },
+          {
+            "name": "Oil Density (EOS) ",
+            "unit": " (Kg/m3)"
+          },
+          {
+            "name": "Oil Density (S.Katz)",
+            "unit": " (Kg/m3)"
+          },
+          {
+            "name": "Liquid Dropout",
+            "unit": " (percent)"
+          },
+          {
+            "name": "Liq.Drop.  (Psat Vol.)",
+            "unit": " (percent)"
+          },
+          {
+            "name": "Interfacial Tension",
+            "unit": " (dyne/cm)"
+          },
+          {
+            "name": "Gas Viscosity",
+            "unit": " (centipoise)"
+          },
+          {
+            "name": "Oil Viscosity",
+            "unit": " (centipoise)"
+          },
+          {
+            "name": "Gas FVF",
+            "unit": " (ft3/scf)"
+          },
+          {
+            "name": "Oil FVF",
+            "unit": " (RB/STB)"
+          },
+          {
+            "name": "Gas Oil Ratio",
+            "unit": " (scf/STB)"
+          },
+          {
+            "name": "Reservoir CGR",
+            "unit": " (STB/MMscf)"
+          },
+          {
+            "name": "Relative Volume",
+            "unit": ""
+          },
+          {
+            "name": "Enthalpy (Vap.)",
+            "unit": " (BTU/lb)"
+          },
+          {
+            "name": "Enthalpy (Liq.)",
+            "unit": " (BTU/lb)"
+          },
+          {
+            "name": "Specific Enthalpy (Vap)",
+            "unit": " (BTU/lbmol)"
+          },
+          {
+            "name": "Specific Enthalpy (Liq)",
+            "unit": " (BTU/lbmol)"
+          },
+          {
+            "name": "Entropy (Vap.)",
+            "unit": " (BTU/lb.R)"
+          },
+          {
+            "name": "Entropy (Liq.)",
+            "unit": " (BTU/lb.R)"
+          },
+          {
+            "name": "Specific Entropy (Vap)",
+            "unit": " (BTU/lbmol.R)"
+          },
+          {
+            "name": "Specific Entropy (Liq)",
+            "unit": " (BTU/lbmol.R)"
+          },
+          {
+            "name": "Z Factor (Vapour)",
+            "unit": ""
+          },
+          {
+            "name": "Z Factor (Liquid)",
+            "unit": ""
+          },
+          {
+            "name": "Sp Heat (P) (Vapour)",
+            "unit": " (BTU/lb/F)"
+          },
+          {
+            "name": "Sp Heat (P) (Liquid)",
+            "unit": " (BTU/lb/F)"
+          },
+          {
+            "name": "Sp Heat (V) (Vapour)",
+            "unit": " (BTU/lb/F)"
+          },
+          {
+            "name": "Sp Heat (V) (Liquid)",
+            "unit": " (BTU/lb/F)"
+          },
+          {
+            "name": "J T Coeff (Vapour)",
+            "unit": " (degrees F/psi)"
+          },
+          {
+            "name": "J T Coeff (Liquid)",
+            "unit": " (degrees F/psi)"
+          },
+          {
+            "name": "Vapour CGR",
+            "unit": " (STB/MMscf)"
+          },
+          {
+            "name": "Thermal Cond.(Vap)",
+            "unit": " (BTU/hr/ft/F)"
+          },
+          {
+            "name": "Thermal Cond.(Liq)",
+            "unit": " (BTU/hr/ft/F)"
+          },
+          {
+            "name": "Spd Sound (Vapour)",
+            "unit": " (ft/sec)"
+          },
+          {
+            "name": "Spd Sound (Liquid)",
+            "unit": " (ft/sec)"
+          },
+          {
+            "name": "Real Gas FVF",
+            "unit": " (ft3/scf)"
+          },
+          {
+            "name": "Gross Heating Value",
+            "unit": ""
+          },
+          {
+            "name": "Net Heating Value",
+            "unit": ""
+          },
+          {
+            "name": "Recovery Oil",
+            "unit": ""
+          },
+          {
+            "name": "Recovery Gas",
+            "unit": ""
+          },
+          {
+            "name": "Recovery LNG",
+            "unit": ""
+          },
+          {
+            "name": "C1 in Sep. Oil",
+            "unit": ""
+          },
+          {
+            "name": "C1 in Sep. Gas",
+            "unit": ""
+          },
+          {
+            "name": "C1 in Sep. LNG",
+            "unit": ""
+          }
+        ],
+        "rows": [
+          {
+            "Temperature": 228.2,
+            "Pressure": 725.189,
+            "Saturation Pressure": 3411.03,
+            "Gas Density (EOS)": 37.7974,
+            "Oil Density (EOS) ": 754.142,
+            "Oil Density (S.Katz)": 755.332,
+            "Liquid Dropout": 27.0111,
+            "Liq.Drop.  (Psat Vol.)": 75.8108,
+            "Interfacial Tension": 12.8181,
+            "Gas Viscosity": 0.0138155,
+            "Oil Viscosity": 1.59991,
+            "Gas FVF": 0.0250869,
+            "Oil FVF": 1.18758,
+            "Gas Oil Ratio": 190.254,
+            "Reservoir CGR": 1392.27,
+            "Relative Volume": 2.80665,
+            "Enthalpy (Vap.)": 491.657,
+            "Enthalpy (Liq.)": 187.319,
+            "Specific Enthalpy (Vap)": 11036.8,
+            "Specific Enthalpy (Liq)": 30320.4,
+            "Entropy (Vap.)": 1.95987,
+            "Entropy (Liq.)": 0.510488,
+            "Specific Entropy (Vap)": 43.9955,
+            "Specific Entropy (Liq)": 82.63,
+            "Z Factor (Vapour)": 0.934516,
+            "Z Factor (Liquid)": 0.337727,
+            "Sp Heat (P) (Vapour)": 0.58746,
+            "Sp Heat (P) (Liquid)": 0.540654,
+            "Sp Heat (V) (Vapour)": 0.452931,
+            "Sp Heat (V) (Liquid)": 0.497387,
+            "J T Coeff (Vapour)": 0.0445714,
+            "J T Coeff (Liquid)": -0.00561883,
+            "Vapour CGR": 1.53031,
+            "Thermal Cond.(Vap)": "",
+            "Thermal Cond.(Liq)": "",
+            "Spd Sound (Vapour)": 1312.41,
+            "Spd Sound (Liquid)": 926.719,
+            "Real Gas FVF": 0.0250978,
+            "Gross Heating Value": 1891.32,
+            "Net Heating Value": 1732.68,
+            "Recovery Oil": 0.74217,
+            "Recovery Gas": 0.25783,
+            "Recovery LNG": 0.0,
+            "C1 in Sep. Oil": 0.0,
+            "C1 in Sep. Gas": 0.0,
+            "C1 in Sep. LNG": 0.0
+          },
+          {
+            "Temperature": 228.2,
+            "Pressure": 1450.38,
+            "Saturation Pressure": 3411.03,
+            "Gas Density (EOS)": 74.7357,
+            "Oil Density (EOS) ": 720.467,
+            "Oil Density (S.Katz)": 733.68,
+            "Liquid Dropout": 52.4059,
+            "Liq.Drop.  (Psat Vol.)": 82.3439,
+            "Interfacial Tension": 8.01214,
+            "Gas Viscosity": 0.0153223,
+            "Oil Viscosity": 1.04313,
+            "Gas FVF": 0.0121763,
+            "Oil FVF": 1.28668,
+            "Gas Oil Ratio": 365.126,
+            "Reservoir CGR": 1855.76,
+            "Relative Volume": 1.57127,
+            "Enthalpy (Vap.)": 484.465,
+            "Enthalpy (Liq.)": 196.651,
+            "Specific Enthalpy (Vap)": 10437.1,
+            "Specific Enthalpy (Liq)": 26593.1,
+            "Entropy (Vap.)": 1.91148,
+            "Entropy (Liq.)": 0.556132,
+            "Specific Entropy (Vap)": 41.1801,
+            "Specific Entropy (Liq)": 75.2055,
+            "Z Factor (Vapour)": 0.907164,
+            "Z Factor (Liquid)": 0.590683,
+            "Sp Heat (P) (Vapour)": 0.645846,
+            "Sp Heat (P) (Liquid)": 0.547667,
+            "Sp Heat (V) (Vapour)": 0.461179,
+            "Sp Heat (V) (Liquid)": 0.496701,
+            "J T Coeff (Vapour)": 0.0341,
+            "J T Coeff (Liquid)": -0.00532956,
+            "Vapour CGR": 2.33915,
+            "Thermal Cond.(Vap)": "",
+            "Thermal Cond.(Liq)": "",
+            "Spd Sound (Vapour)": 1370.95,
+            "Spd Sound (Liquid)": 1666.47,
+            "Real Gas FVF": 0.0121886,
+            "Gross Heating Value": 1649.92,
+            "Net Heating Value": 1507.5,
+            "Recovery Oil": 0.600446,
+            "Recovery Gas": 0.399554,
+            "Recovery LNG": 0.0,
+            "C1 in Sep. Oil": 0.0,
+            "C1 in Sep. Gas": 0.0,
+            "C1 in Sep. LNG": 0.0
+          },
+          {
+            "Temperature": 228.2,
+            "Pressure": 2175.57,
+            "Saturation Pressure": 3411.03,
+            "Gas Density (EOS)": 112.306,
+            "Oil Density (EOS) ": 692.715,
+            "Oil Density (S.Katz)": 711.633,
+            "Liquid Dropout": 72.7789,
+            "Liq.Drop.  (Psat Vol.)": 88.3534,
+            "Interfacial Tension": 4.8372,
+            "Gas Viscosity": 0.0174801,
+            "Oil Viscosity": 0.744148,
+            "Gas FVF": 0.00807343,
+            "Oil FVF": 1.38009,
+            "Gas Oil Ratio": 544.724,
+            "Reservoir CGR": 2785.48,
+            "Relative Volume": 1.214,
+            "Enthalpy (Vap.)": 470.466,
+            "Enthalpy (Liq.)": 205.921,
+            "Specific Enthalpy (Vap)": 10098.6,
+            "Specific Enthalpy (Liq)": 23995.3,
+            "Entropy (Vap.)": 1.85489,
+            "Entropy (Liq.)": 0.595662,
+            "Specific Entropy (Vap)": 39.8153,
+            "Specific Entropy (Liq)": 69.4104,
+            "Z Factor (Vapour)": 0.902233,
+            "Z Factor (Liquid)": 0.794069,
+            "Sp Heat (P) (Vapour)": 0.690846,
+            "Sp Heat (P) (Liquid)": 0.553881,
+            "Sp Heat (V) (Vapour)": 0.468635,
+            "Sp Heat (V) (Liquid)": 0.496181,
+            "J T Coeff (Vapour)": 0.0253194,
+            "J T Coeff (Liquid)": -0.00510405,
+            "Vapour CGR": 4.88687,
+            "Thermal Cond.(Vap)": "",
+            "Thermal Cond.(Liq)": "",
+            "Spd Sound (Vapour)": 1442.09,
+            "Spd Sound (Liquid)": 2939.79,
+            "Real Gas FVF": 0.00809709,
+            "Gross Heating Value": 1514.83,
+            "Net Heating Value": 1381.44,
+            "Recovery Oil": 0.501854,
+            "Recovery Gas": 0.498146,
+            "Recovery LNG": 0.0,
+            "C1 in Sep. Oil": 0.0,
+            "C1 in Sep. Gas": 0.0,
+            "C1 in Sep. LNG": 0.0
+          },
+          {
+            "Temperature": 228.2,
+            "Pressure": 2900.75,
+            "Saturation Pressure": 3411.03,
+            "Gas Density (EOS)": 149.496,
+            "Oil Density (EOS) ": 666.923,
+            "Oil Density (S.Katz)": 687.777,
+            "Liquid Dropout": 89.4312,
+            "Liq.Drop.  (Psat Vol.)": 94.8233,
+            "Interfacial Tension": 2.78879,
+            "Gas Viscosity": 0.0203211,
+            "Oil Viscosity": 0.550137,
+            "Gas FVF": 0.00615247,
+            "Oil FVF": 1.47957,
+            "Gas Oil Ratio": 742.801,
+            "Reservoir CGR": 6266.51,
+            "Relative Volume": 1.06029,
+            "Enthalpy (Vap.)": 454.928,
+            "Enthalpy (Liq.)": 215.435,
+            "Specific Enthalpy (Vap)": 9905.87,
+            "Specific Enthalpy (Liq)": 21932.0,
+            "Entropy (Vap.)": 1.79407,
+            "Entropy (Liq.)": 0.634766,
+            "Specific Entropy (Vap)": 39.0651,
+            "Specific Entropy (Liq)": 64.6211,
+            "Z Factor (Vapour)": 0.916745,
+            "Z Factor (Liquid)": 0.960753,
+            "Sp Heat (P) (Vapour)": 0.718022,
+            "Sp Heat (P) (Liquid)": 0.559952,
+            "Sp Heat (V) (Vapour)": 0.47493,
+            "Sp Heat (V) (Liquid)": 0.495797,
+            "J T Coeff (Vapour)": 0.018159,
+            "J T Coeff (Liquid)": -0.00490777,
+            "Vapour CGR": 9.35537,
+            "Thermal Cond.(Vap)": "",
+            "Thermal Cond.(Liq)": "",
+            "Spd Sound (Vapour)": 1529.93,
+            "Spd Sound (Liquid)": 42864.1,
+            "Real Gas FVF": 0.00619114,
+            "Gross Heating Value": 1431.03,
+            "Net Heating Value": 1303.22,
+            "Recovery Oil": 0.424988,
+            "Recovery Gas": 0.575012,
+            "Recovery LNG": 0.0,
+            "C1 in Sep. Oil": 0.0,
+            "C1 in Sep. Gas": 0.0,
+            "C1 in Sep. LNG": 0.0
+          },
+          {
+            "Temperature": 228.2,
+            "Pressure": 3625.94,
+            "Saturation Pressure": 3411.03,
+            "Gas Density (EOS)": "",
+            "Oil Density (EOS) ": 651.926,
+            "Oil Density (S.Katz)": 670.241,
+            "Liquid Dropout": 100.0,
+            "Liq.Drop.  (Psat Vol.)": 100.0,
+            "Interfacial Tension": 0.0,
+            "Gas Viscosity": "",
+            "Oil Viscosity": 0.466817,
+            "Gas FVF": "",
+            "Oil FVF": 1.55034,
+            "Gas Oil Ratio": 899.108,
+            "Reservoir CGR": "",
+            "Relative Volume": 0.995743,
+            "Enthalpy (Vap.)": "",
+            "Enthalpy (Liq.)": 222.992,
+            "Specific Enthalpy (Vap)": "",
+            "Specific Enthalpy (Liq)": 20734.6,
+            "Entropy (Vap.)": "",
+            "Entropy (Liq.)": 0.662709,
+            "Specific Entropy (Vap)": "",
+            "Specific Entropy (Liq)": 61.621,
+            "Z Factor (Vapour)": "",
+            "Z Factor (Liquid)": 1.12213,
+            "Sp Heat (P) (Vapour)": "",
+            "Sp Heat (P) (Liquid)": 0.563178,
+            "Sp Heat (V) (Vapour)": "",
+            "Sp Heat (V) (Liquid)": 0.495775,
+            "J T Coeff (Vapour)": "",
+            "J T Coeff (Liquid)": -0.00488103,
+            "Vapour CGR": "",
+            "Thermal Cond.(Vap)": "",
+            "Thermal Cond.(Liq)": "",
+            "Spd Sound (Vapour)": "",
+            "Spd Sound (Liquid)": 4468.35,
+            "Real Gas FVF": "",
+            "Gross Heating Value": 1389.5,
+            "Net Heating Value": 1264.45,
+            "Recovery Oil": 0.379323,
+            "Recovery Gas": 0.620677,
+            "Recovery LNG": 0.0,
+            "C1 in Sep. Oil": 0.0,
+            "C1 in Sep. Gas": 0.0,
+            "C1 in Sep. LNG": 0.0
+          },
+          {
+            "Temperature": 228.2,
+            "Pressure": 4351.13,
+            "Saturation Pressure": 3411.03,
+            "Gas Density (EOS)": "",
+            "Oil Density (EOS) ": 660.501,
+            "Oil Density (S.Katz)": 679.521,
+            "Liquid Dropout": 100.0,
+            "Liq.Drop.  (Psat Vol.)": 100.0,
+            "Interfacial Tension": 0.0,
+            "Gas Viscosity": "",
+            "Oil Viscosity": 0.523802,
+            "Gas FVF": "",
+            "Oil FVF": 1.53021,
+            "Gas Oil Ratio": 899.108,
+            "Reservoir CGR": "",
+            "Relative Volume": 0.982815,
+            "Enthalpy (Vap.)": "",
+            "Enthalpy (Liq.)": 225.042,
+            "Specific Enthalpy (Vap)": "",
+            "Specific Enthalpy (Liq)": 20925.2,
+            "Entropy (Vap.)": "",
+            "Entropy (Liq.)": 0.6607,
+            "Specific Entropy (Vap)": "",
+            "Specific Entropy (Liq)": 61.4343,
+            "Z Factor (Vapour)": "",
+            "Z Factor (Liquid)": 1.32908,
+            "Sp Heat (P) (Vapour)": "",
+            "Sp Heat (P) (Liquid)": 0.559897,
+            "Sp Heat (V) (Vapour)": "",
+            "Sp Heat (V) (Liquid)": 0.496349,
+            "J T Coeff (Vapour)": "",
+            "J T Coeff (Liquid)": -0.00517554,
+            "Vapour CGR": "",
+            "Thermal Cond.(Vap)": "",
+            "Thermal Cond.(Liq)": "",
+            "Spd Sound (Vapour)": "",
+            "Spd Sound (Liquid)": 4663.92,
+            "Real Gas FVF": "",
+            "Gross Heating Value": 1389.5,
+            "Net Heating Value": 1264.45,
+            "Recovery Oil": 0.379323,
+            "Recovery Gas": 0.620677,
+            "Recovery LNG": 0.0,
+            "C1 in Sep. Oil": 0.0,
+            "C1 in Sep. Gas": 0.0,
+            "C1 in Sep. LNG": 0.0
+          },
+          {
+            "Temperature": 228.2,
+            "Pressure": 5076.32,
+            "Saturation Pressure": 3411.03,
+            "Gas Density (EOS)": "",
+            "Oil Density (EOS) ": 668.06,
+            "Oil Density (S.Katz)": 687.914,
+            "Liquid Dropout": 100.0,
+            "Liq.Drop.  (Psat Vol.)": 100.0,
+            "Interfacial Tension": 0.0,
+            "Gas Viscosity": "",
+            "Oil Viscosity": 0.581209,
+            "Gas FVF": "",
+            "Oil FVF": 1.5129,
+            "Gas Oil Ratio": 899.108,
+            "Reservoir CGR": "",
+            "Relative Volume": 0.971695,
+            "Enthalpy (Vap.)": "",
+            "Enthalpy (Liq.)": 227.187,
+            "Specific Enthalpy (Vap)": "",
+            "Specific Enthalpy (Liq)": 21124.7,
+            "Entropy (Vap.)": "",
+            "Entropy (Liq.)": 0.658887,
+            "Specific Entropy (Vap)": "",
+            "Specific Entropy (Liq)": 61.2657,
+            "Z Factor (Vapour)": "",
+            "Z Factor (Liquid)": 1.53305,
+            "Sp Heat (P) (Vapour)": "",
+            "Sp Heat (P) (Liquid)": 0.557235,
+            "Sp Heat (V) (Vapour)": "",
+            "Sp Heat (V) (Liquid)": 0.496852,
+            "J T Coeff (Vapour)": "",
+            "J T Coeff (Liquid)": -0.00540833,
+            "Vapour CGR": "",
+            "Thermal Cond.(Vap)": "",
+            "Thermal Cond.(Liq)": "",
+            "Spd Sound (Vapour)": "",
+            "Spd Sound (Liquid)": 4897.12,
+            "Real Gas FVF": "",
+            "Gross Heating Value": 1389.5,
+            "Net Heating Value": 1264.45,
+            "Recovery Oil": 0.379323,
+            "Recovery Gas": 0.620677,
+            "Recovery LNG": 0.0,
+            "C1 in Sep. Oil": 0.0,
+            "C1 in Sep. Gas": 0.0,
+            "C1 in Sep. LNG": 0.0
+          },
+          {
+            "Temperature": 228.2,
+            "Pressure": 5801.51,
+            "Saturation Pressure": 3411.03,
+            "Gas Density (EOS)": "",
+            "Oil Density (EOS) ": 674.801,
+            "Oil Density (S.Katz)": 695.59,
+            "Liquid Dropout": 100.0,
+            "Liq.Drop.  (Psat Vol.)": 100.0,
+            "Interfacial Tension": 0.0,
+            "Gas Viscosity": "",
+            "Oil Viscosity": 0.638907,
+            "Gas FVF": "",
+            "Oil FVF": 1.49779,
+            "Gas Oil Ratio": 899.108,
+            "Reservoir CGR": "",
+            "Relative Volume": 0.961988,
+            "Enthalpy (Vap.)": "",
+            "Enthalpy (Liq.)": 229.408,
+            "Specific Enthalpy (Vap)": "",
+            "Specific Enthalpy (Liq)": 21331.2,
+            "Entropy (Vap.)": "",
+            "Entropy (Liq.)": 0.657234,
+            "Specific Entropy (Vap)": "",
+            "Specific Entropy (Liq)": 61.112,
+            "Z Factor (Vapour)": "",
+            "Z Factor (Liquid)": 1.73455,
+            "Sp Heat (P) (Vapour)": "",
+            "Sp Heat (P) (Liquid)": 0.555025,
+            "Sp Heat (V) (Vapour)": "",
+            "Sp Heat (V) (Liquid)": 0.497299,
+            "J T Coeff (Vapour)": "",
+            "J T Coeff (Liquid)": -0.00559678,
+            "Vapour CGR": "",
+            "Thermal Cond.(Vap)": "",
+            "Thermal Cond.(Liq)": "",
+            "Spd Sound (Vapour)": "",
+            "Spd Sound (Liquid)": 5152.73,
+            "Real Gas FVF": "",
+            "Gross Heating Value": 1389.5,
+            "Net Heating Value": 1264.45,
+            "Recovery Oil": 0.379323,
+            "Recovery Gas": 0.620677,
+            "Recovery LNG": 0.0,
+            "C1 in Sep. Oil": 0.0,
+            "C1 in Sep. Gas": 0.0,
+            "C1 in Sep. LNG": 0.0
+          },
+          {
+            "Temperature": 228.2,
+            "Pressure": 6526.7,
+            "Saturation Pressure": 3411.03,
+            "Gas Density (EOS)": "",
+            "Oil Density (EOS) ": 680.87,
+            "Oil Density (S.Katz)": 702.673,
+            "Liquid Dropout": 100.0,
+            "Liq.Drop.  (Psat Vol.)": 100.0,
+            "Interfacial Tension": 0.0,
+            "Gas Viscosity": "",
+            "Oil Viscosity": 0.696775,
+            "Gas FVF": "",
+            "Oil FVF": 1.48444,
+            "Gas Oil Ratio": 899.108,
+            "Reservoir CGR": "",
+            "Relative Volume": 0.953414,
+            "Enthalpy (Vap.)": "",
+            "Enthalpy (Liq.)": 231.689,
+            "Specific Enthalpy (Vap)": "",
+            "Specific Enthalpy (Liq)": 21543.3,
+            "Entropy (Vap.)": "",
+            "Entropy (Liq.)": 0.655713,
+            "Specific Entropy (Vap)": "",
+            "Specific Entropy (Liq)": 60.9705,
+            "Z Factor (Vapour)": "",
+            "Z Factor (Liquid)": 1.93398,
+            "Sp Heat (P) (Vapour)": "",
+            "Sp Heat (P) (Liquid)": 0.553156,
+            "Sp Heat (V) (Vapour)": "",
+            "Sp Heat (V) (Liquid)": 0.497699,
+            "J T Coeff (Vapour)": "",
+            "J T Coeff (Liquid)": -0.00575231,
+            "Vapour CGR": "",
+            "Thermal Cond.(Vap)": "",
+            "Thermal Cond.(Liq)": "",
+            "Spd Sound (Vapour)": "",
+            "Spd Sound (Liquid)": 5424.07,
+            "Real Gas FVF": "",
+            "Gross Heating Value": 1389.5,
+            "Net Heating Value": 1264.45,
+            "Recovery Oil": 0.379323,
+            "Recovery Gas": 0.620677,
+            "Recovery LNG": 0.0,
+            "C1 in Sep. Oil": 0.0,
+            "C1 in Sep. Gas": 0.0,
+            "C1 in Sep. LNG": 0.0
+          },
+          {
+            "Temperature": 228.2,
+            "Pressure": 7251.89,
+            "Saturation Pressure": 3411.03,
+            "Gas Density (EOS)": "",
+            "Oil Density (EOS) ": 686.377,
+            "Oil Density (S.Katz)": 709.258,
+            "Liquid Dropout": 100.0,
+            "Liq.Drop.  (Psat Vol.)": 100.0,
+            "Interfacial Tension": 0.0,
+            "Gas Viscosity": "",
+            "Oil Viscosity": 0.754704,
+            "Gas FVF": "",
+            "Oil FVF": 1.47253,
+            "Gas Oil Ratio": 899.108,
+            "Reservoir CGR": "",
+            "Relative Volume": 0.945764,
+            "Enthalpy (Vap.)": "",
+            "Enthalpy (Liq.)": 234.02,
+            "Specific Enthalpy (Vap)": "",
+            "Specific Enthalpy (Liq)": 21760.0,
+            "Entropy (Vap.)": "",
+            "Entropy (Liq.)": 0.654303,
+            "Specific Entropy (Vap)": "",
+            "Specific Entropy (Liq)": 60.8394,
+            "Z Factor (Vapour)": "",
+            "Z Factor (Liquid)": 2.13162,
+            "Sp Heat (P) (Vapour)": "",
+            "Sp Heat (P) (Liquid)": 0.551553,
+            "Sp Heat (V) (Vapour)": "",
+            "Sp Heat (V) (Liquid)": 0.498061,
+            "J T Coeff (Vapour)": "",
+            "J T Coeff (Liquid)": -0.00588273,
+            "Vapour CGR": "",
+            "Thermal Cond.(Vap)": "",
+            "Thermal Cond.(Liq)": "",
+            "Spd Sound (Vapour)": "",
+            "Spd Sound (Liquid)": 5708.0,
+            "Real Gas FVF": "",
+            "Gross Heating Value": 1389.5,
+            "Net Heating Value": 1264.45,
+            "Recovery Oil": 0.379323,
+            "Recovery Gas": 0.620677,
+            "Recovery LNG": 0.0,
+            "C1 in Sep. Oil": 0.0,
+            "C1 in Sep. Gas": 0.0,
+            "C1 in Sep. LNG": 0.0
+          }
+        ],
+        "mcp_trace_id": "dd838936-5cab-4f6e-9432-5b15a0f5f024"
+      },
+      "duration_ms": 4969.79
+    },
+    {
+      "trace_id": "trc-e3b42e96028d",
+      "step": "agent: сформирован ответ",
+      "status": "SUCCESS",
+      "response": {
+        "error_code": null,
+        "mcp_tool_called": true
+      }
+    }
+  ],
+  "final_response": {
+    "request_id": "6bee4018-e24b-4172-882e-e8b41832c713",
+    "trace_id": "trc-e3b42e96028d",
+    "status": "SUCCESS",
+    "message": "Эксперимент CCE выполнен (поток WellStream). Получено значений: 112. Инженерная оценка точности не выполнялась: допуск не утверждён (NOT_ASSESSED).",
+    "errors": [],
+    "values": [
+      {
+        "case_id": "cce-01-725psia",
+        "metric": "temperature",
+        "unit": "(deg F)",
+        "calc": 228.2,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-01-725psia",
+        "metric": "pressure",
+        "unit": "(psia)",
+        "calc": 725.189,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-01-725psia",
+        "metric": "saturation_pressure",
+        "unit": "(psia)",
+        "calc": 3411.03,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-01-725psia",
+        "metric": "gas_density_eos",
+        "unit": "(Kg/m3)",
+        "calc": 37.7974,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-01-725psia",
+        "metric": "oil_density_eos",
+        "unit": "(Kg/m3)",
+        "calc": 754.142,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-01-725psia",
+        "metric": "oil_density_katz",
+        "unit": "(Kg/m3)",
+        "calc": 755.332,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-01-725psia",
+        "metric": "liquid_dropout",
+        "unit": "(percent)",
+        "calc": 27.0111,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-01-725psia",
+        "metric": "gas_viscosity",
+        "unit": "(centipoise)",
+        "calc": 0.0138155,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-01-725psia",
+        "metric": "oil_viscosity",
+        "unit": "(centipoise)",
+        "calc": 1.59991,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-01-725psia",
+        "metric": "gas_fvf",
+        "unit": "(ft3/scf)",
+        "calc": 0.0250869,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-01-725psia",
+        "metric": "oil_fvf",
+        "unit": "(RB/STB)",
+        "calc": 1.18758,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-01-725psia",
+        "metric": "gas_oil_ratio",
+        "unit": "(scf/STB)",
+        "calc": 190.254,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-01-725psia",
+        "metric": "relative_volume",
+        "unit": "",
+        "calc": 2.80665,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-02-1450psia",
+        "metric": "temperature",
+        "unit": "(deg F)",
+        "calc": 228.2,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-02-1450psia",
+        "metric": "pressure",
+        "unit": "(psia)",
+        "calc": 1450.38,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-02-1450psia",
+        "metric": "saturation_pressure",
+        "unit": "(psia)",
+        "calc": 3411.03,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-02-1450psia",
+        "metric": "gas_density_eos",
+        "unit": "(Kg/m3)",
+        "calc": 74.7357,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-02-1450psia",
+        "metric": "oil_density_eos",
+        "unit": "(Kg/m3)",
+        "calc": 720.467,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-02-1450psia",
+        "metric": "oil_density_katz",
+        "unit": "(Kg/m3)",
+        "calc": 733.68,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-02-1450psia",
+        "metric": "liquid_dropout",
+        "unit": "(percent)",
+        "calc": 52.4059,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-02-1450psia",
+        "metric": "gas_viscosity",
+        "unit": "(centipoise)",
+        "calc": 0.0153223,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-02-1450psia",
+        "metric": "oil_viscosity",
+        "unit": "(centipoise)",
+        "calc": 1.04313,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-02-1450psia",
+        "metric": "gas_fvf",
+        "unit": "(ft3/scf)",
+        "calc": 0.0121763,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-02-1450psia",
+        "metric": "oil_fvf",
+        "unit": "(RB/STB)",
+        "calc": 1.28668,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-02-1450psia",
+        "metric": "gas_oil_ratio",
+        "unit": "(scf/STB)",
+        "calc": 365.126,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-02-1450psia",
+        "metric": "relative_volume",
+        "unit": "",
+        "calc": 1.57127,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-03-2176psia",
+        "metric": "temperature",
+        "unit": "(deg F)",
+        "calc": 228.2,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-03-2176psia",
+        "metric": "pressure",
+        "unit": "(psia)",
+        "calc": 2175.57,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-03-2176psia",
+        "metric": "saturation_pressure",
+        "unit": "(psia)",
+        "calc": 3411.03,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-03-2176psia",
+        "metric": "gas_density_eos",
+        "unit": "(Kg/m3)",
+        "calc": 112.306,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-03-2176psia",
+        "metric": "oil_density_eos",
+        "unit": "(Kg/m3)",
+        "calc": 692.715,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-03-2176psia",
+        "metric": "oil_density_katz",
+        "unit": "(Kg/m3)",
+        "calc": 711.633,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-03-2176psia",
+        "metric": "liquid_dropout",
+        "unit": "(percent)",
+        "calc": 72.7789,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-03-2176psia",
+        "metric": "gas_viscosity",
+        "unit": "(centipoise)",
+        "calc": 0.0174801,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-03-2176psia",
+        "metric": "oil_viscosity",
+        "unit": "(centipoise)",
+        "calc": 0.744148,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-03-2176psia",
+        "metric": "gas_fvf",
+        "unit": "(ft3/scf)",
+        "calc": 0.00807343,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-03-2176psia",
+        "metric": "oil_fvf",
+        "unit": "(RB/STB)",
+        "calc": 1.38009,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-03-2176psia",
+        "metric": "gas_oil_ratio",
+        "unit": "(scf/STB)",
+        "calc": 544.724,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-03-2176psia",
+        "metric": "relative_volume",
+        "unit": "",
+        "calc": 1.214,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-04-2901psia",
+        "metric": "temperature",
+        "unit": "(deg F)",
+        "calc": 228.2,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-04-2901psia",
+        "metric": "pressure",
+        "unit": "(psia)",
+        "calc": 2900.75,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-04-2901psia",
+        "metric": "saturation_pressure",
+        "unit": "(psia)",
+        "calc": 3411.03,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-04-2901psia",
+        "metric": "gas_density_eos",
+        "unit": "(Kg/m3)",
+        "calc": 149.496,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-04-2901psia",
+        "metric": "oil_density_eos",
+        "unit": "(Kg/m3)",
+        "calc": 666.923,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-04-2901psia",
+        "metric": "oil_density_katz",
+        "unit": "(Kg/m3)",
+        "calc": 687.777,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-04-2901psia",
+        "metric": "liquid_dropout",
+        "unit": "(percent)",
+        "calc": 89.4312,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-04-2901psia",
+        "metric": "gas_viscosity",
+        "unit": "(centipoise)",
+        "calc": 0.0203211,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-04-2901psia",
+        "metric": "oil_viscosity",
+        "unit": "(centipoise)",
+        "calc": 0.550137,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-04-2901psia",
+        "metric": "gas_fvf",
+        "unit": "(ft3/scf)",
+        "calc": 0.00615247,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-04-2901psia",
+        "metric": "oil_fvf",
+        "unit": "(RB/STB)",
+        "calc": 1.47957,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-04-2901psia",
+        "metric": "gas_oil_ratio",
+        "unit": "(scf/STB)",
+        "calc": 742.801,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-04-2901psia",
+        "metric": "relative_volume",
+        "unit": "",
+        "calc": 1.06029,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-05-3626psia",
+        "metric": "temperature",
+        "unit": "(deg F)",
+        "calc": 228.2,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-05-3626psia",
+        "metric": "pressure",
+        "unit": "(psia)",
+        "calc": 3625.94,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-05-3626psia",
+        "metric": "saturation_pressure",
+        "unit": "(psia)",
+        "calc": 3411.03,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-05-3626psia",
+        "metric": "oil_density_eos",
+        "unit": "(Kg/m3)",
+        "calc": 651.926,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-05-3626psia",
+        "metric": "oil_density_katz",
+        "unit": "(Kg/m3)",
+        "calc": 670.241,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-05-3626psia",
+        "metric": "liquid_dropout",
+        "unit": "(percent)",
+        "calc": 100.0,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-05-3626psia",
+        "metric": "oil_viscosity",
+        "unit": "(centipoise)",
+        "calc": 0.466817,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-05-3626psia",
+        "metric": "oil_fvf",
+        "unit": "(RB/STB)",
+        "calc": 1.55034,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-05-3626psia",
+        "metric": "gas_oil_ratio",
+        "unit": "(scf/STB)",
+        "calc": 899.108,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-05-3626psia",
+        "metric": "relative_volume",
+        "unit": "",
+        "calc": 0.995743,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-06-4351psia",
+        "metric": "temperature",
+        "unit": "(deg F)",
+        "calc": 228.2,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-06-4351psia",
+        "metric": "pressure",
+        "unit": "(psia)",
+        "calc": 4351.13,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-06-4351psia",
+        "metric": "saturation_pressure",
+        "unit": "(psia)",
+        "calc": 3411.03,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-06-4351psia",
+        "metric": "oil_density_eos",
+        "unit": "(Kg/m3)",
+        "calc": 660.501,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-06-4351psia",
+        "metric": "oil_density_katz",
+        "unit": "(Kg/m3)",
+        "calc": 679.521,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-06-4351psia",
+        "metric": "liquid_dropout",
+        "unit": "(percent)",
+        "calc": 100.0,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-06-4351psia",
+        "metric": "oil_viscosity",
+        "unit": "(centipoise)",
+        "calc": 0.523802,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-06-4351psia",
+        "metric": "oil_fvf",
+        "unit": "(RB/STB)",
+        "calc": 1.53021,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-06-4351psia",
+        "metric": "gas_oil_ratio",
+        "unit": "(scf/STB)",
+        "calc": 899.108,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-06-4351psia",
+        "metric": "relative_volume",
+        "unit": "",
+        "calc": 0.982815,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-07-5076psia",
+        "metric": "temperature",
+        "unit": "(deg F)",
+        "calc": 228.2,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-07-5076psia",
+        "metric": "pressure",
+        "unit": "(psia)",
+        "calc": 5076.32,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-07-5076psia",
+        "metric": "saturation_pressure",
+        "unit": "(psia)",
+        "calc": 3411.03,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-07-5076psia",
+        "metric": "oil_density_eos",
+        "unit": "(Kg/m3)",
+        "calc": 668.06,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-07-5076psia",
+        "metric": "oil_density_katz",
+        "unit": "(Kg/m3)",
+        "calc": 687.914,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-07-5076psia",
+        "metric": "liquid_dropout",
+        "unit": "(percent)",
+        "calc": 100.0,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-07-5076psia",
+        "metric": "oil_viscosity",
+        "unit": "(centipoise)",
+        "calc": 0.581209,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-07-5076psia",
+        "metric": "oil_fvf",
+        "unit": "(RB/STB)",
+        "calc": 1.5129,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-07-5076psia",
+        "metric": "gas_oil_ratio",
+        "unit": "(scf/STB)",
+        "calc": 899.108,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-07-5076psia",
+        "metric": "relative_volume",
+        "unit": "",
+        "calc": 0.971695,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-08-5802psia",
+        "metric": "temperature",
+        "unit": "(deg F)",
+        "calc": 228.2,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-08-5802psia",
+        "metric": "pressure",
+        "unit": "(psia)",
+        "calc": 5801.51,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-08-5802psia",
+        "metric": "saturation_pressure",
+        "unit": "(psia)",
+        "calc": 3411.03,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-08-5802psia",
+        "metric": "oil_density_eos",
+        "unit": "(Kg/m3)",
+        "calc": 674.801,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-08-5802psia",
+        "metric": "oil_density_katz",
+        "unit": "(Kg/m3)",
+        "calc": 695.59,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-08-5802psia",
+        "metric": "liquid_dropout",
+        "unit": "(percent)",
+        "calc": 100.0,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-08-5802psia",
+        "metric": "oil_viscosity",
+        "unit": "(centipoise)",
+        "calc": 0.638907,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-08-5802psia",
+        "metric": "oil_fvf",
+        "unit": "(RB/STB)",
+        "calc": 1.49779,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-08-5802psia",
+        "metric": "gas_oil_ratio",
+        "unit": "(scf/STB)",
+        "calc": 899.108,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-08-5802psia",
+        "metric": "relative_volume",
+        "unit": "",
+        "calc": 0.961988,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-09-6527psia",
+        "metric": "temperature",
+        "unit": "(deg F)",
+        "calc": 228.2,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-09-6527psia",
+        "metric": "pressure",
+        "unit": "(psia)",
+        "calc": 6526.7,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-09-6527psia",
+        "metric": "saturation_pressure",
+        "unit": "(psia)",
+        "calc": 3411.03,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-09-6527psia",
+        "metric": "oil_density_eos",
+        "unit": "(Kg/m3)",
+        "calc": 680.87,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-09-6527psia",
+        "metric": "oil_density_katz",
+        "unit": "(Kg/m3)",
+        "calc": 702.673,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-09-6527psia",
+        "metric": "liquid_dropout",
+        "unit": "(percent)",
+        "calc": 100.0,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-09-6527psia",
+        "metric": "oil_viscosity",
+        "unit": "(centipoise)",
+        "calc": 0.696775,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-09-6527psia",
+        "metric": "oil_fvf",
+        "unit": "(RB/STB)",
+        "calc": 1.48444,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-09-6527psia",
+        "metric": "gas_oil_ratio",
+        "unit": "(scf/STB)",
+        "calc": 899.108,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-09-6527psia",
+        "metric": "relative_volume",
+        "unit": "",
+        "calc": 0.953414,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-10-7252psia",
+        "metric": "temperature",
+        "unit": "(deg F)",
+        "calc": 228.2,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-10-7252psia",
+        "metric": "pressure",
+        "unit": "(psia)",
+        "calc": 7251.89,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-10-7252psia",
+        "metric": "saturation_pressure",
+        "unit": "(psia)",
+        "calc": 3411.03,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-10-7252psia",
+        "metric": "oil_density_eos",
+        "unit": "(Kg/m3)",
+        "calc": 686.377,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-10-7252psia",
+        "metric": "oil_density_katz",
+        "unit": "(Kg/m3)",
+        "calc": 709.258,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-10-7252psia",
+        "metric": "liquid_dropout",
+        "unit": "(percent)",
+        "calc": 100.0,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-10-7252psia",
+        "metric": "oil_viscosity",
+        "unit": "(centipoise)",
+        "calc": 0.754704,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-10-7252psia",
+        "metric": "oil_fvf",
+        "unit": "(RB/STB)",
+        "calc": 1.47253,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-10-7252psia",
+        "metric": "gas_oil_ratio",
+        "unit": "(scf/STB)",
+        "calc": 899.108,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      },
+      {
+        "case_id": "cce-10-7252psia",
+        "metric": "relative_volume",
+        "unit": "",
+        "calc": 0.945764,
+        "calc_status": "SUCCESS",
+        "check_status": "NOT_ASSESSED",
+        "trace_id": "trc-e3b42e96028d"
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "src-e492cc21931d",
+        "file": "",
+        "sha256": "",
+        "raw_text": "",
+        "confirmation_status": "confirmed",
+        "type": "software_run",
+        "software": "PVTP (OpenServer)",
+        "tool": "run_experiment",
+        "experiment": "CCE",
+        "stream": "WellStream"
+      }
+    ],
+    "pending_confirmation": null,
+    "trace": [
+      {
+        "trace_id": "trc-e3b42e96028d",
+        "step": "agent: получен запрос",
+        "status": "OK",
+        "arguments": {
+          "request_id": "6bee4018-e24b-4172-882e-e8b41832c713",
+          "task_type": "run_experiment",
+          "model_id": "исходная_модель",
+          "experiment": {
+            "type": "CCE",
+            "stream": "WellStream",
+            "parameters": {
+              "temperature": {
+                "value": 109,
+                "unit": "degC"
+              },
+              "pressure_steps": [
+                {
+                  "value": 500,
+                  "unit": "BARa"
+                },
+                {
+                  "value": 450,
+                  "unit": "BARa"
+                },
+                {
+                  "value": 400,
+                  "unit": "BARa"
+                },
+                {
+                  "value": 350,
+                  "unit": "BARa"
+                },
+                {
+                  "value": 300,
+                  "unit": "BARa"
+                },
+                {
+                  "value": 250,
+                  "unit": "BARa"
+                },
+                {
+                  "value": 200,
+                  "unit": "BARa"
+                },
+                {
+                  "value": 150,
+                  "unit": "BARa"
+                },
+                {
+                  "value": 100,
+                  "unit": "BARa"
+                },
+                {
+                  "value": 50,
+                  "unit": "BARa"
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "trace_id": "trc-e3b42e96028d",
+        "step": "validator: проверка входа",
+        "status": "OK",
+        "response": {
+          "type": "CCE",
+          "stream": "WellStream",
+          "temperature_degC": 109.0,
+          "pressure_steps_BARa": [
+            500.0,
+            450.0,
+            400.0,
+            350.0,
+            300.0,
+            250.0,
+            200.0,
+            150.0,
+            100.0,
+            50.0
+          ]
+        }
+      },
+      {
+        "trace_id": "trc-e3b42e96028d",
+        "step": "mcp: вызов инструмента (попытка 1)",
+        "status": "SUCCESS",
+        "tool": "run_experiment",
+        "arguments": {
+          "model_id": "исходная_модель",
+          "type": "CCE",
+          "stream": "WellStream",
+          "temperature_degC": 109.0,
+          "pressure_steps_BARa": [
+            500.0,
+            450.0,
+            400.0,
+            350.0,
+            300.0,
+            250.0,
+            200.0,
+            150.0,
+            100.0,
+            50.0
+          ]
+        },
+        "response": {
+          "experiment": "CCE",
+          "temperature_degF": 228.2,
+          "columns": [
+            {
+              "name": "Temperature",
+              "unit": " (deg F)"
+            },
+            {
+              "name": "Pressure",
+              "unit": " (psia)"
+            },
+            {
+              "name": "Saturation Pressure",
+              "unit": " (psia)"
+            },
+            {
+              "name": "Gas Density (EOS)",
+              "unit": " (Kg/m3)"
+            },
+            {
+              "name": "Oil Density (EOS) ",
+              "unit": " (Kg/m3)"
+            },
+            {
+              "name": "Oil Density (S.Katz)",
+              "unit": " (Kg/m3)"
+            },
+            {
+              "name": "Liquid Dropout",
+              "unit": " (percent)"
+            },
+            {
+              "name": "Liq.Drop.  (Psat Vol.)",
+              "unit": " (percent)"
+            },
+            {
+              "name": "Interfacial Tension",
+              "unit": " (dyne/cm)"
+            },
+            {
+              "name": "Gas Viscosity",
+              "unit": " (centipoise)"
+            },
+            {
+              "name": "Oil Viscosity",
+              "unit": " (centipoise)"
+            },
+            {
+              "name": "Gas FVF",
+              "unit": " (ft3/scf)"
+            },
+            {
+              "name": "Oil FVF",
+              "unit": " (RB/STB)"
+            },
+            {
+              "name": "Gas Oil Ratio",
+              "unit": " (scf/STB)"
+            },
+            {
+              "name": "Reservoir CGR",
+              "unit": " (STB/MMscf)"
+            },
+            {
+              "name": "Relative Volume",
+              "unit": ""
+            },
+            {
+              "name": "Enthalpy (Vap.)",
+              "unit": " (BTU/lb)"
+            },
+            {
+              "name": "Enthalpy (Liq.)",
+              "unit": " (BTU/lb)"
+            },
+            {
+              "name": "Specific Enthalpy (Vap)",
+              "unit": " (BTU/lbmol)"
+            },
+            {
+              "name": "Specific Enthalpy (Liq)",
+              "unit": " (BTU/lbmol)"
+            },
+            {
+              "name": "Entropy (Vap.)",
+              "unit": " (BTU/lb.R)"
+            },
+            {
+              "name": "Entropy (Liq.)",
+              "unit": " (BTU/lb.R)"
+            },
+            {
+              "name": "Specific Entropy (Vap)",
+              "unit": " (BTU/lbmol.R)"
+            },
+            {
+              "name": "Specific Entropy (Liq)",
+              "unit": " (BTU/lbmol.R)"
+            },
+            {
+              "name": "Z Factor (Vapour)",
+              "unit": ""
+            },
+            {
+              "name": "Z Factor (Liquid)",
+              "unit": ""
+            },
+            {
+              "name": "Sp Heat (P) (Vapour)",
+              "unit": " (BTU/lb/F)"
+            },
+            {
+              "name": "Sp Heat (P) (Liquid)",
+              "unit": " (BTU/lb/F)"
+            },
+            {
+              "name": "Sp Heat (V) (Vapour)",
+              "unit": " (BTU/lb/F)"
+            },
+            {
+              "name": "Sp Heat (V) (Liquid)",
+              "unit": " (BTU/lb/F)"
+            },
+            {
+              "name": "J T Coeff (Vapour)",
+              "unit": " (degrees F/psi)"
+            },
+            {
+              "name": "J T Coeff (Liquid)",
+              "unit": " (degrees F/psi)"
+            },
+            {
+              "name": "Vapour CGR",
+              "unit": " (STB/MMscf)"
+            },
+            {
+              "name": "Thermal Cond.(Vap)",
+              "unit": " (BTU/hr/ft/F)"
+            },
+            {
+              "name": "Thermal Cond.(Liq)",
+              "unit": " (BTU/hr/ft/F)"
+            },
+            {
+              "name": "Spd Sound (Vapour)",
+              "unit": " (ft/sec)"
+            },
+            {
+              "name": "Spd Sound (Liquid)",
+              "unit": " (ft/sec)"
+            },
+            {
+              "name": "Real Gas FVF",
+              "unit": " (ft3/scf)"
+            },
+            {
+              "name": "Gross Heating Value",
+              "unit": ""
+            },
+            {
+              "name": "Net Heating Value",
+              "unit": ""
+            },
+            {
+              "name": "Recovery Oil",
+              "unit": ""
+            },
+            {
+              "name": "Recovery Gas",
+              "unit": ""
+            },
+            {
+              "name": "Recovery LNG",
+              "unit": ""
+            },
+            {
+              "name": "C1 in Sep. Oil",
+              "unit": ""
+            },
+            {
+              "name": "C1 in Sep. Gas",
+              "unit": ""
+            },
+            {
+              "name": "C1 in Sep. LNG",
+              "unit": ""
+            }
+          ],
+          "rows": [
+            {
+              "Temperature": 228.2,
+              "Pressure": 725.189,
+              "Saturation Pressure": 3411.03,
+              "Gas Density (EOS)": 37.7974,
+              "Oil Density (EOS) ": 754.142,
+              "Oil Density (S.Katz)": 755.332,
+              "Liquid Dropout": 27.0111,
+              "Liq.Drop.  (Psat Vol.)": 75.8108,
+              "Interfacial Tension": 12.8181,
+              "Gas Viscosity": 0.0138155,
+              "Oil Viscosity": 1.59991,
+              "Gas FVF": 0.0250869,
+              "Oil FVF": 1.18758,
+              "Gas Oil Ratio": 190.254,
+              "Reservoir CGR": 1392.27,
+              "Relative Volume": 2.80665,
+              "Enthalpy (Vap.)": 491.657,
+              "Enthalpy (Liq.)": 187.319,
+              "Specific Enthalpy (Vap)": 11036.8,
+              "Specific Enthalpy (Liq)": 30320.4,
+              "Entropy (Vap.)": 1.95987,
+              "Entropy (Liq.)": 0.510488,
+              "Specific Entropy (Vap)": 43.9955,
+              "Specific Entropy (Liq)": 82.63,
+              "Z Factor (Vapour)": 0.934516,
+              "Z Factor (Liquid)": 0.337727,
+              "Sp Heat (P) (Vapour)": 0.58746,
+              "Sp Heat (P) (Liquid)": 0.540654,
+              "Sp Heat (V) (Vapour)": 0.452931,
+              "Sp Heat (V) (Liquid)": 0.497387,
+              "J T Coeff (Vapour)": 0.0445714,
+              "J T Coeff (Liquid)": -0.00561883,
+              "Vapour CGR": 1.53031,
+              "Thermal Cond.(Vap)": "",
+              "Thermal Cond.(Liq)": "",
+              "Spd Sound (Vapour)": 1312.41,
+              "Spd Sound (Liquid)": 926.719,
+              "Real Gas FVF": 0.0250978,
+              "Gross Heating Value": 1891.32,
+              "Net Heating Value": 1732.68,
+              "Recovery Oil": 0.74217,
+              "Recovery Gas": 0.25783,
+              "Recovery LNG": 0.0,
+              "C1 in Sep. Oil": 0.0,
+              "C1 in Sep. Gas": 0.0,
+              "C1 in Sep. LNG": 0.0
+            },
+            {
+              "Temperature": 228.2,
+              "Pressure": 1450.38,
+              "Saturation Pressure": 3411.03,
+              "Gas Density (EOS)": 74.7357,
+              "Oil Density (EOS) ": 720.467,
+              "Oil Density (S.Katz)": 733.68,
+              "Liquid Dropout": 52.4059,
+              "Liq.Drop.  (Psat Vol.)": 82.3439,
+              "Interfacial Tension": 8.01214,
+              "Gas Viscosity": 0.0153223,
+              "Oil Viscosity": 1.04313,
+              "Gas FVF": 0.0121763,
+              "Oil FVF": 1.28668,
+              "Gas Oil Ratio": 365.126,
+              "Reservoir CGR": 1855.76,
+              "Relative Volume": 1.57127,
+              "Enthalpy (Vap.)": 484.465,
+              "Enthalpy (Liq.)": 196.651,
+              "Specific Enthalpy (Vap)": 10437.1,
+              "Specific Enthalpy (Liq)": 26593.1,
+              "Entropy (Vap.)": 1.91148,
+              "Entropy (Liq.)": 0.556132,
+              "Specific Entropy (Vap)": 41.1801,
+              "Specific Entropy (Liq)": 75.2055,
+              "Z Factor (Vapour)": 0.907164,
+              "Z Factor (Liquid)": 0.590683,
+              "Sp Heat (P) (Vapour)": 0.645846,
+              "Sp Heat (P) (Liquid)": 0.547667,
+              "Sp Heat (V) (Vapour)": 0.461179,
+              "Sp Heat (V) (Liquid)": 0.496701,
+              "J T Coeff (Vapour)": 0.0341,
+              "J T Coeff (Liquid)": -0.00532956,
+              "Vapour CGR": 2.33915,
+              "Thermal Cond.(Vap)": "",
+              "Thermal Cond.(Liq)": "",
+              "Spd Sound (Vapour)": 1370.95,
+              "Spd Sound (Liquid)": 1666.47,
+              "Real Gas FVF": 0.0121886,
+              "Gross Heating Value": 1649.92,
+              "Net Heating Value": 1507.5,
+              "Recovery Oil": 0.600446,
+              "Recovery Gas": 0.399554,
+              "Recovery LNG": 0.0,
+              "C1 in Sep. Oil": 0.0,
+              "C1 in Sep. Gas": 0.0,
+              "C1 in Sep. LNG": 0.0
+            },
+            {
+              "Temperature": 228.2,
+              "Pressure": 2175.57,
+              "Saturation Pressure": 3411.03,
+              "Gas Density (EOS)": 112.306,
+              "Oil Density (EOS) ": 692.715,
+              "Oil Density (S.Katz)": 711.633,
+              "Liquid Dropout": 72.7789,
+              "Liq.Drop.  (Psat Vol.)": 88.3534,
+              "Interfacial Tension": 4.8372,
+              "Gas Viscosity": 0.0174801,
+              "Oil Viscosity": 0.744148,
+              "Gas FVF": 0.00807343,
+              "Oil FVF": 1.38009,
+              "Gas Oil Ratio": 544.724,
+              "Reservoir CGR": 2785.48,
+              "Relative Volume": 1.214,
+              "Enthalpy (Vap.)": 470.466,
+              "Enthalpy (Liq.)": 205.921,
+              "Specific Enthalpy (Vap)": 10098.6,
+              "Specific Enthalpy (Liq)": 23995.3,
+              "Entropy (Vap.)": 1.85489,
+              "Entropy (Liq.)": 0.595662,
+              "Specific Entropy (Vap)": 39.8153,
+              "Specific Entropy (Liq)": 69.4104,
+              "Z Factor (Vapour)": 0.902233,
+              "Z Factor (Liquid)": 0.794069,
+              "Sp Heat (P) (Vapour)": 0.690846,
+              "Sp Heat (P) (Liquid)": 0.553881,
+              "Sp Heat (V) (Vapour)": 0.468635,
+              "Sp Heat (V) (Liquid)": 0.496181,
+              "J T Coeff (Vapour)": 0.0253194,
+              "J T Coeff (Liquid)": -0.00510405,
+              "Vapour CGR": 4.88687,
+              "Thermal Cond.(Vap)": "",
+              "Thermal Cond.(Liq)": "",
+              "Spd Sound (Vapour)": 1442.09,
+              "Spd Sound (Liquid)": 2939.79,
+              "Real Gas FVF": 0.00809709,
+              "Gross Heating Value": 1514.83,
+              "Net Heating Value": 1381.44,
+              "Recovery Oil": 0.501854,
+              "Recovery Gas": 0.498146,
+              "Recovery LNG": 0.0,
+              "C1 in Sep. Oil": 0.0,
+              "C1 in Sep. Gas": 0.0,
+              "C1 in Sep. LNG": 0.0
+            },
+            {
+              "Temperature": 228.2,
+              "Pressure": 2900.75,
+              "Saturation Pressure": 3411.03,
+              "Gas Density (EOS)": 149.496,
+              "Oil Density (EOS) ": 666.923,
+              "Oil Density (S.Katz)": 687.777,
+              "Liquid Dropout": 89.4312,
+              "Liq.Drop.  (Psat Vol.)": 94.8233,
+              "Interfacial Tension": 2.78879,
+              "Gas Viscosity": 0.0203211,
+              "Oil Viscosity": 0.550137,
+              "Gas FVF": 0.00615247,
+              "Oil FVF": 1.47957,
+              "Gas Oil Ratio": 742.801,
+              "Reservoir CGR": 6266.51,
+              "Relative Volume": 1.06029,
+              "Enthalpy (Vap.)": 454.928,
+              "Enthalpy (Liq.)": 215.435,
+              "Specific Enthalpy (Vap)": 9905.87,
+              "Specific Enthalpy (Liq)": 21932.0,
+              "Entropy (Vap.)": 1.79407,
+              "Entropy (Liq.)": 0.634766,
+              "Specific Entropy (Vap)": 39.0651,
+              "Specific Entropy (Liq)": 64.6211,
+              "Z Factor (Vapour)": 0.916745,
+              "Z Factor (Liquid)": 0.960753,
+              "Sp Heat (P) (Vapour)": 0.718022,
+              "Sp Heat (P) (Liquid)": 0.559952,
+              "Sp Heat (V) (Vapour)": 0.47493,
+              "Sp Heat (V) (Liquid)": 0.495797,
+              "J T Coeff (Vapour)": 0.018159,
+              "J T Coeff (Liquid)": -0.00490777,
+              "Vapour CGR": 9.35537,
+              "Thermal Cond.(Vap)": "",
+              "Thermal Cond.(Liq)": "",
+              "Spd Sound (Vapour)": 1529.93,
+              "Spd Sound (Liquid)": 42864.1,
+              "Real Gas FVF": 0.00619114,
+              "Gross Heating Value": 1431.03,
+              "Net Heating Value": 1303.22,
+              "Recovery Oil": 0.424988,
+              "Recovery Gas": 0.575012,
+              "Recovery LNG": 0.0,
+              "C1 in Sep. Oil": 0.0,
+              "C1 in Sep. Gas": 0.0,
+              "C1 in Sep. LNG": 0.0
+            },
+            {
+              "Temperature": 228.2,
+              "Pressure": 3625.94,
+              "Saturation Pressure": 3411.03,
+              "Gas Density (EOS)": "",
+              "Oil Density (EOS) ": 651.926,
+              "Oil Density (S.Katz)": 670.241,
+              "Liquid Dropout": 100.0,
+              "Liq.Drop.  (Psat Vol.)": 100.0,
+              "Interfacial Tension": 0.0,
+              "Gas Viscosity": "",
+              "Oil Viscosity": 0.466817,
+              "Gas FVF": "",
+              "Oil FVF": 1.55034,
+              "Gas Oil Ratio": 899.108,
+              "Reservoir CGR": "",
+              "Relative Volume": 0.995743,
+              "Enthalpy (Vap.)": "",
+              "Enthalpy (Liq.)": 222.992,
+              "Specific Enthalpy (Vap)": "",
+              "Specific Enthalpy (Liq)": 20734.6,
+              "Entropy (Vap.)": "",
+              "Entropy (Liq.)": 0.662709,
+              "Specific Entropy (Vap)": "",
+              "Specific Entropy (Liq)": 61.621,
+              "Z Factor (Vapour)": "",
+              "Z Factor (Liquid)": 1.12213,
+              "Sp Heat (P) (Vapour)": "",
+              "Sp Heat (P) (Liquid)": 0.563178,
+              "Sp Heat (V) (Vapour)": "",
+              "Sp Heat (V) (Liquid)": 0.495775,
+              "J T Coeff (Vapour)": "",
+              "J T Coeff (Liquid)": -0.00488103,
+              "Vapour CGR": "",
+              "Thermal Cond.(Vap)": "",
+              "Thermal Cond.(Liq)": "",
+              "Spd Sound (Vapour)": "",
+              "Spd Sound (Liquid)": 4468.35,
+              "Real Gas FVF": "",
+              "Gross Heating Value": 1389.5,
+              "Net Heating Value": 1264.45,
+              "Recovery Oil": 0.379323,
+              "Recovery Gas": 0.620677,
+              "Recovery LNG": 0.0,
+              "C1 in Sep. Oil": 0.0,
+              "C1 in Sep. Gas": 0.0,
+              "C1 in Sep. LNG": 0.0
+            },
+            {
+              "Temperature": 228.2,
+              "Pressure": 4351.13,
+              "Saturation Pressure": 3411.03,
+              "Gas Density (EOS)": "",
+              "Oil Density (EOS) ": 660.501,
+              "Oil Density (S.Katz)": 679.521,
+              "Liquid Dropout": 100.0,
+              "Liq.Drop.  (Psat Vol.)": 100.0,
+              "Interfacial Tension": 0.0,
+              "Gas Viscosity": "",
+              "Oil Viscosity": 0.523802,
+              "Gas FVF": "",
+              "Oil FVF": 1.53021,
+              "Gas Oil Ratio": 899.108,
+              "Reservoir CGR": "",
+              "Relative Volume": 0.982815,
+              "Enthalpy (Vap.)": "",
+              "Enthalpy (Liq.)": 225.042,
+              "Specific Enthalpy (Vap)": "",
+              "Specific Enthalpy (Liq)": 20925.2,
+              "Entropy (Vap.)": "",
+              "Entropy (Liq.)": 0.6607,
+              "Specific Entropy (Vap)": "",
+              "Specific Entropy (Liq)": 61.4343,
+              "Z Factor (Vapour)": "",
+              "Z Factor (Liquid)": 1.32908,
+              "Sp Heat (P) (Vapour)": "",
+              "Sp Heat (P) (Liquid)": 0.559897,
+              "Sp Heat (V) (Vapour)": "",
+              "Sp Heat (V) (Liquid)": 0.496349,
+              "J T Coeff (Vapour)": "",
+              "J T Coeff (Liquid)": -0.00517554,
+              "Vapour CGR": "",
+              "Thermal Cond.(Vap)": "",
+              "Thermal Cond.(Liq)": "",
+              "Spd Sound (Vapour)": "",
+              "Spd Sound (Liquid)": 4663.92,
+              "Real Gas FVF": "",
+              "Gross Heating Value": 1389.5,
+              "Net Heating Value": 1264.45,
+              "Recovery Oil": 0.379323,
+              "Recovery Gas": 0.620677,
+              "Recovery LNG": 0.0,
+              "C1 in Sep. Oil": 0.0,
+              "C1 in Sep. Gas": 0.0,
+              "C1 in Sep. LNG": 0.0
+            },
+            {
+              "Temperature": 228.2,
+              "Pressure": 5076.32,
+              "Saturation Pressure": 3411.03,
+              "Gas Density (EOS)": "",
+              "Oil Density (EOS) ": 668.06,
+              "Oil Density (S.Katz)": 687.914,
+              "Liquid Dropout": 100.0,
+              "Liq.Drop.  (Psat Vol.)": 100.0,
+              "Interfacial Tension": 0.0,
+              "Gas Viscosity": "",
+              "Oil Viscosity": 0.581209,
+              "Gas FVF": "",
+              "Oil FVF": 1.5129,
+              "Gas Oil Ratio": 899.108,
+              "Reservoir CGR": "",
+              "Relative Volume": 0.971695,
+              "Enthalpy (Vap.)": "",
+              "Enthalpy (Liq.)": 227.187,
+              "Specific Enthalpy (Vap)": "",
+              "Specific Enthalpy (Liq)": 21124.7,
+              "Entropy (Vap.)": "",
+              "Entropy (Liq.)": 0.658887,
+              "Specific Entropy (Vap)": "",
+              "Specific Entropy (Liq)": 61.2657,
+              "Z Factor (Vapour)": "",
+              "Z Factor (Liquid)": 1.53305,
+              "Sp Heat (P) (Vapour)": "",
+              "Sp Heat (P) (Liquid)": 0.557235,
+              "Sp Heat (V) (Vapour)": "",
+              "Sp Heat (V) (Liquid)": 0.496852,
+              "J T Coeff (Vapour)": "",
+              "J T Coeff (Liquid)": -0.00540833,
+              "Vapour CGR": "",
+              "Thermal Cond.(Vap)": "",
+              "Thermal Cond.(Liq)": "",
+              "Spd Sound (Vapour)": "",
+              "Spd Sound (Liquid)": 4897.12,
+              "Real Gas FVF": "",
+              "Gross Heating Value": 1389.5,
+              "Net Heating Value": 1264.45,
+              "Recovery Oil": 0.379323,
+              "Recovery Gas": 0.620677,
+              "Recovery LNG": 0.0,
+              "C1 in Sep. Oil": 0.0,
+              "C1 in Sep. Gas": 0.0,
+              "C1 in Sep. LNG": 0.0
+            },
+            {
+              "Temperature": 228.2,
+              "Pressure": 5801.51,
+              "Saturation Pressure": 3411.03,
+              "Gas Density (EOS)": "",
+              "Oil Density (EOS) ": 674.801,
+              "Oil Density (S.Katz)": 695.59,
+              "Liquid Dropout": 100.0,
+              "Liq.Drop.  (Psat Vol.)": 100.0,
+              "Interfacial Tension": 0.0,
+              "Gas Viscosity": "",
+              "Oil Viscosity": 0.638907,
+              "Gas FVF": "",
+              "Oil FVF": 1.49779,
+              "Gas Oil Ratio": 899.108,
+              "Reservoir CGR": "",
+              "Relative Volume": 0.961988,
+              "Enthalpy (Vap.)": "",
+              "Enthalpy (Liq.)": 229.408,
+              "Specific Enthalpy (Vap)": "",
+              "Specific Enthalpy (Liq)": 21331.2,
+              "Entropy (Vap.)": "",
+              "Entropy (Liq.)": 0.657234,
+              "Specific Entropy (Vap)": "",
+              "Specific Entropy (Liq)": 61.112,
+              "Z Factor (Vapour)": "",
+              "Z Factor (Liquid)": 1.73455,
+              "Sp Heat (P) (Vapour)": "",
+              "Sp Heat (P) (Liquid)": 0.555025,
+              "Sp Heat (V) (Vapour)": "",
+              "Sp Heat (V) (Liquid)": 0.497299,
+              "J T Coeff (Vapour)": "",
+              "J T Coeff (Liquid)": -0.00559678,
+              "Vapour CGR": "",
+              "Thermal Cond.(Vap)": "",
+              "Thermal Cond.(Liq)": "",
+              "Spd Sound (Vapour)": "",
+              "Spd Sound (Liquid)": 5152.73,
+              "Real Gas FVF": "",
+              "Gross Heating Value": 1389.5,
+              "Net Heating Value": 1264.45,
+              "Recovery Oil": 0.379323,
+              "Recovery Gas": 0.620677,
+              "Recovery LNG": 0.0,
+              "C1 in Sep. Oil": 0.0,
+              "C1 in Sep. Gas": 0.0,
+              "C1 in Sep. LNG": 0.0
+            },
+            {
+              "Temperature": 228.2,
+              "Pressure": 6526.7,
+              "Saturation Pressure": 3411.03,
+              "Gas Density (EOS)": "",
+              "Oil Density (EOS) ": 680.87,
+              "Oil Density (S.Katz)": 702.673,
+              "Liquid Dropout": 100.0,
+              "Liq.Drop.  (Psat Vol.)": 100.0,
+              "Interfacial Tension": 0.0,
+              "Gas Viscosity": "",
+              "Oil Viscosity": 0.696775,
+              "Gas FVF": "",
+              "Oil FVF": 1.48444,
+              "Gas Oil Ratio": 899.108,
+              "Reservoir CGR": "",
+              "Relative Volume": 0.953414,
+              "Enthalpy (Vap.)": "",
+              "Enthalpy (Liq.)": 231.689,
+              "Specific Enthalpy (Vap)": "",
+              "Specific Enthalpy (Liq)": 21543.3,
+              "Entropy (Vap.)": "",
+              "Entropy (Liq.)": 0.655713,
+              "Specific Entropy (Vap)": "",
+              "Specific Entropy (Liq)": 60.9705,
+              "Z Factor (Vapour)": "",
+              "Z Factor (Liquid)": 1.93398,
+              "Sp Heat (P) (Vapour)": "",
+              "Sp Heat (P) (Liquid)": 0.553156,
+              "Sp Heat (V) (Vapour)": "",
+              "Sp Heat (V) (Liquid)": 0.497699,
+              "J T Coeff (Vapour)": "",
+              "J T Coeff (Liquid)": -0.00575231,
+              "Vapour CGR": "",
+              "Thermal Cond.(Vap)": "",
+              "Thermal Cond.(Liq)": "",
+              "Spd Sound (Vapour)": "",
+              "Spd Sound (Liquid)": 5424.07,
+              "Real Gas FVF": "",
+              "Gross Heating Value": 1389.5,
+              "Net Heating Value": 1264.45,
+              "Recovery Oil": 0.379323,
+              "Recovery Gas": 0.620677,
+              "Recovery LNG": 0.0,
+              "C1 in Sep. Oil": 0.0,
+              "C1 in Sep. Gas": 0.0,
+              "C1 in Sep. LNG": 0.0
+            },
+            {
+              "Temperature": 228.2,
+              "Pressure": 7251.89,
+              "Saturation Pressure": 3411.03,
+              "Gas Density (EOS)": "",
+              "Oil Density (EOS) ": 686.377,
+              "Oil Density (S.Katz)": 709.258,
+              "Liquid Dropout": 100.0,
+              "Liq.Drop.  (Psat Vol.)": 100.0,
+              "Interfacial Tension": 0.0,
+              "Gas Viscosity": "",
+              "Oil Viscosity": 0.754704,
+              "Gas FVF": "",
+              "Oil FVF": 1.47253,
+              "Gas Oil Ratio": 899.108,
+              "Reservoir CGR": "",
+              "Relative Volume": 0.945764,
+              "Enthalpy (Vap.)": "",
+              "Enthalpy (Liq.)": 234.02,
+              "Specific Enthalpy (Vap)": "",
+              "Specific Enthalpy (Liq)": 21760.0,
+              "Entropy (Vap.)": "",
+              "Entropy (Liq.)": 0.654303,
+              "Specific Entropy (Vap)": "",
+              "Specific Entropy (Liq)": 60.8394,
+              "Z Factor (Vapour)": "",
+              "Z Factor (Liquid)": 2.13162,
+              "Sp Heat (P) (Vapour)": "",
+              "Sp Heat (P) (Liquid)": 0.551553,
+              "Sp Heat (V) (Vapour)": "",
+              "Sp Heat (V) (Liquid)": 0.498061,
+              "J T Coeff (Vapour)": "",
+              "J T Coeff (Liquid)": -0.00588273,
+              "Vapour CGR": "",
+              "Thermal Cond.(Vap)": "",
+              "Thermal Cond.(Liq)": "",
+              "Spd Sound (Vapour)": "",
+              "Spd Sound (Liquid)": 5708.0,
+              "Real Gas FVF": "",
+              "Gross Heating Value": 1389.5,
+              "Net Heating Value": 1264.45,
+              "Recovery Oil": 0.379323,
+              "Recovery Gas": 0.620677,
+              "Recovery LNG": 0.0,
+              "C1 in Sep. Oil": 0.0,
+              "C1 in Sep. Gas": 0.0,
+              "C1 in Sep. LNG": 0.0
+            }
+          ],
+          "mcp_trace_id": "dd838936-5cab-4f6e-9432-5b15a0f5f024"
+        },
+        "duration_ms": 4969.79
+      },
+      {
+        "trace_id": "trc-e3b42e96028d",
+        "step": "agent: сформирован ответ",
+        "status": "SUCCESS",
+        "response": {
+          "error_code": null,
+          "mcp_tool_called": true
+        }
+      }
+    ]
+  }
+}
